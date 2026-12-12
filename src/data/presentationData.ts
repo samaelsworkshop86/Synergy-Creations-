@@ -177,6 +177,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     visualKind: 'game-image',
     imageSrc: BRAND_ASSETS.patientZeroZone1,
     metaDetail: 'Browser Game · Zone 1 Live, Zone 2 In Development',
+    liveUrl: 'https://patient-zero-biohazard.ai.studio/',
     disciplineNote:
       'Built in Google AI Studio with a locked design spec: biomass economy, threat ladder, living-city traffic and pedestrians, and phone-first controls.',
     deliverables: ['Zone 1: City (v1.0 Live)', 'Zone 2: Residential (In Progress)', 'Modular Engine Rebuild'],
@@ -240,6 +241,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     visualKind: 'website-ui',
     imageSrc: BRAND_ASSETS.heroArtwork,
     metaDetail: 'React + TypeScript · Live on GitHub Pages',
+    liveUrl: 'https://samaelsworkshop86.github.io/Synergy-Creations-/',
     disciplineNote:
       'Designed in chat, built in Google AI Studio, versioned on GitHub, and auto-deployed on every push. Sticky header, working filters, phone-first responsive layout.',
     deliverables: ['Four-Page Website', 'Brand Identity System', 'Automated Deployment'],
