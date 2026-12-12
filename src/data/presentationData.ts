@@ -175,7 +175,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Open-world zombie infection game. You are the infector — spread the virus through a living city of 150 people, build your horde, and mutate standard zombies into Infectors, Runners, Mutators, and Brutes as the threat escalates from police to SWAT to military.',
     visualKind: 'game-image',
-    imageSrc: BRAND_ASSETS.patientZero,
+    imageSrc: BRAND_ASSETS.patientZeroZone1,
     metaDetail: 'Browser Game · Zone 1 Live, Zone 2 In Development',
     disciplineNote:
       'Built in Google AI Studio with a locked design spec: biomass economy, threat ladder, living-city traffic and pedestrians, and phone-first controls.',
