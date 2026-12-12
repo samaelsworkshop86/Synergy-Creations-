@@ -230,28 +230,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     deliverables: ['Orbit & Zoom Viewer', 'Animated Drill and Wheels', 'Mobile-First Framing'],
   },
   {
-    id: 'synergy-creations-website',
-    title: 'Synergy Creations Website',
-    category: 'Websites',
-    status: 'In Development',
-    isPlaceholder: false,
-    featuredOnHome: true,
-    summary:
-      'This website: a four-page creative technology studio site — Home, Portfolio, Creative Journal, and About — designed around the Twin-Form Diamond identity and deployed from GitHub.',
-    visualKind: 'website-ui',
-    imageSrc: BRAND_ASSETS.heroArtwork,
-    metaDetail: 'React + TypeScript · Live on GitHub Pages',
-    liveUrl: 'https://samaelsworkshop86.github.io/Synergy-Creations-/',
-    disciplineNote:
-      'Designed in chat, built in Google AI Studio, versioned on GitHub, and auto-deployed on every push. Sticky header, working filters, phone-first responsive layout.',
-    deliverables: ['Four-Page Website', 'Brand Identity System', 'Automated Deployment'],
-  },
-  {
     id: 'kinetiq-performance-nutrition',
     title: 'KINETIQ Performance Nutrition',
     category: 'Websites',
     status: 'Concept',
     isPlaceholder: false,
+    featuredOnHome: true,
     summary:
       'Premium performance nutrition brand concept: a three-page website — Home, Formula, and Company — in near-black and electric blue, built around cinematic shaker photography and honest pending formulation data.',
     visualKind: 'website-ui',
