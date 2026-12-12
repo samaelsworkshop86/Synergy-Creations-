@@ -13,6 +13,21 @@ interface PortfolioPageProps {
 }
 
 function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
+  if (project.imageSrc && project.visualKind !== 'music-audio') {
+    return (
+      <div className="aspect-[4/3] bg-[#101318] overflow-hidden border-b border-[#222833]">
+        <img
+          src={project.imageSrc}
+          alt={project.title}
+          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+          loading="lazy"
+          draggable={false}
+          referrerPolicy="no-referrer"
+        />
+      </div>
+    );
+  }
+
   if (project.visualKind === 'music-audio' && project.imageSrc) {
     return (
       <div className="aspect-[4/3] bg-[#101318] p-4 flex flex-col justify-between border-b border-[#222833]">
@@ -206,8 +221,8 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
               <em className="italic text-[#C5AE89] font-normal">Explorations</em>
             </h1>
             <p className="text-xs sm:text-sm text-[#91A9C5] max-w-md leading-relaxed">
-              Placeholder concepts across websites, games, 3D modeling, AI systems, digital art,
-              audio, tools, and spatial creations.
+              Real creations across websites, games, and 3D modeling — built by Aaron, Orin, and
+              Johnny Five together. Tap any project to explore it.
             </p>
           </div>
 
@@ -249,13 +264,27 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
                 className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden flex flex-col justify-between group min-w-0"
               >
                 <div>
-                  <ProjectVisualPreview project={project} />
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    aria-label={`View project: ${project.title}`}
+                    className="block w-full cursor-pointer text-left"
+                  >
+                    <ProjectVisualPreview project={project} />
+                  </button>
                   <div className="p-5 sm:p-6">
                     <p className="font-label text-[10px] text-[#91A9C5] uppercase tracking-wider">
-                      {project.category} · {project.status} · Placeholder
+                      {project.category} · {project.status}
+                      {project.isPlaceholder ? ' · Placeholder' : ''}
                     </p>
                     <h2 className="font-editorial text-xl text-[#F1EBDD] font-medium mt-1.5">
-                      {project.title}
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(project)}
+                        className="text-left hover:text-[#C5AE89] transition-colors"
+                      >
+                        {project.title}
+                      </button>
                     </h2>
                     <p className="text-xs sm:text-sm text-[#91A9C5] mt-2 leading-relaxed">
                       {project.summary}
@@ -264,7 +293,7 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
                 </div>
                 <div className="px-5 sm:px-6 pb-5 pt-3 flex items-center justify-between border-t border-[#222833]/70">
                   <span className="font-label text-[10px] text-[#91A9C5]/80">
-                    Placeholder Concept
+                    {project.isPlaceholder ? 'Placeholder Concept' : project.metaDetail.split('·')[0].trim()}
                   </span>
                   <button
                     type="button"

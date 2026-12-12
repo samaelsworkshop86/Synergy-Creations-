@@ -256,7 +256,7 @@ export function ArticlePreviewModal({ article, onClose }: ArticlePreviewModalPro
       >
         <div className="px-6 py-4 border-b border-[#222833] flex items-center justify-between gap-4">
           <span className="font-label text-xs text-[#C5AE89] uppercase tracking-wider">
-            {article.category} · {article.date} · {article.readTime} · Placeholder Article
+            {article.category} · {article.date} · {article.readTime}{article.isPlaceholder ? ' · Placeholder Article' : ''}
           </span>
           <button
             type="button"
@@ -293,8 +293,21 @@ export function ArticlePreviewModal({ article, onClose }: ArticlePreviewModalPro
             ))}
           </div>
 
+          {article.liveUrl && (
+            <div className="pt-4 border-t border-[#222833]">
+              <a
+                href={article.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#C5AE89] text-[#101318] text-sm font-semibold hover:bg-[#d8c29e] transition-colors"
+              >
+                Visit Live Site ↗
+              </a>
+            </div>
+          )}
+
           <div className="pt-4 border-t border-[#222833] font-label text-xs text-[#91A9C5]">
-            Related Portfolio Concept:{' '}
+            {article.isPlaceholder ? 'Related Portfolio Concept' : 'Related Project'}:{' '}
             <span className="text-[#C5AE89]">{article.relatedProjectTitle}</span>
           </div>
         </div>

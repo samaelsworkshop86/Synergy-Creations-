@@ -345,6 +345,7 @@ export interface JournalArticle {
   deck: string;
   relatedProjectTitle: string;
   imageSrc?: string;
+  liveUrl?: string;
   visualVariant: 'photo' | 'geometric' | 'typography' | 'topography';
   excerptParagraphs: string[];
 }
@@ -361,6 +362,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     deck: 'From cluster artwork to a live three-page website: separating twenty brand images, catching a competitor logo before it shipped, and keeping every nutrition number honest.',
     relatedProjectTitle: 'KINETIQ Performance Nutrition',
     imageSrc: BRAND_ASSETS.kinetiqHero,
+    liveUrl: 'https://samaelsworkshop86.github.io/KINETIQ/',
     visualVariant: 'photo',
     excerptParagraphs: [
       'KINETIQ started as a master build prompt and four reference images. One of them carried another company\'s branding on every tub — caught in review and excluded before it ever reached the site. The remaining shots set the identity: near-black, graphite, and electric blue around a black shaker in blue smoke.',

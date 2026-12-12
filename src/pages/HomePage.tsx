@@ -254,23 +254,35 @@ export function HomePage({
             </div>
 
             <div className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-              <div className="sm:col-span-5 aspect-[16/10] sm:aspect-auto bg-[#101318]">
+              <button
+                type="button"
+                onClick={() => onSelectArticle(latestArticle)}
+                aria-label={`Read article: ${latestArticle.title}`}
+                className="sm:col-span-5 aspect-[16/10] sm:aspect-auto bg-[#101318] block w-full cursor-pointer"
+              >
                 {latestArticle.imageSrc && (
                   <img
                     src={latestArticle.imageSrc}
                     alt={latestArticle.title}
                     className="w-full h-full object-cover"
+                    draggable={false}
                     referrerPolicy="no-referrer"
                   />
                 )}
-              </div>
+              </button>
               <div className="sm:col-span-7 p-6 flex flex-col justify-between">
                 <div>
                   <p className="font-label text-[10px] uppercase tracking-wider text-[#91A9C5]">
-                    Journal · {latestArticle.date} · {latestArticle.readTime} · Placeholder
+                    Journal · {latestArticle.date} · {latestArticle.readTime}{latestArticle.isPlaceholder ? ' · Placeholder' : ''}
                   </p>
                   <h3 className="font-editorial text-lg text-[#F1EBDD] font-medium mt-2 leading-snug">
-                    {latestArticle.title}
+                    <button
+                      type="button"
+                      onClick={() => onSelectArticle(latestArticle)}
+                      className="text-left hover:text-[#C5AE89] transition-colors"
+                    >
+                      {latestArticle.title}
+                    </button>
                   </h3>
                   <p className="text-xs text-[#91A9C5] mt-2 leading-relaxed">
                     {latestArticle.deck}

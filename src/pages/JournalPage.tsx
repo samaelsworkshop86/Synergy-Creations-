@@ -133,13 +133,18 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
         <section className="py-10 lg:py-14 border-b border-[#222833]">
           <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
             <article className="grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#171C24] border border-[#C5AE89]/25 rounded-sm overflow-hidden">
-              <div className="lg:col-span-7 aspect-[16/10] bg-[#101318] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => onSelectArticle(featuredArticle)}
+                aria-label={`Read article: ${featuredArticle.title}`}
+                className="lg:col-span-7 aspect-[16/10] bg-[#101318] overflow-hidden block w-full cursor-pointer group"
+              >
                 <ArticleVisual article={featuredArticle} />
-              </div>
+              </button>
               <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
                   <GoldDiamondKicker
-                    label={`Featured Story · ${featuredArticle.category} · Placeholder`}
+                    label={`Featured Story · ${featuredArticle.category}${featuredArticle.isPlaceholder ? ' · Placeholder' : ''}`}
                     compact
                   />
                   <h2 className="font-editorial text-2xl sm:text-3xl text-[#F1EBDD] font-medium mt-1 leading-snug">
@@ -151,7 +156,7 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
                 </div>
                 <div className="pt-6 mt-6 border-t border-[#222833] space-y-3">
                   <div className="font-label text-xs text-[#91A9C5]">
-                    {featuredArticle.date} · {featuredArticle.readTime} · Placeholder Article
+                    {featuredArticle.date} · {featuredArticle.readTime}{featuredArticle.isPlaceholder ? ' · Placeholder Article' : ''}
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <button
@@ -189,12 +194,17 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
                 className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden flex flex-col justify-between group min-w-0"
               >
                 <div>
-                  <div className="aspect-[16/9] bg-[#101318] overflow-hidden border-b border-[#222833]">
+                  <button
+                    type="button"
+                    onClick={() => onSelectArticle(article)}
+                    aria-label={`Read article: ${article.title}`}
+                    className="block w-full aspect-[16/9] bg-[#101318] overflow-hidden border-b border-[#222833] cursor-pointer"
+                  >
                     <ArticleVisual article={article} />
-                  </div>
+                  </button>
                   <div className="p-6">
                     <p className="font-label text-[10px] text-[#91A9C5] uppercase tracking-wider">
-                      {article.category} · {article.date} · {article.readTime} · Placeholder Article
+                      {article.category} · {article.date} · {article.readTime}{article.isPlaceholder ? ' · Placeholder Article' : ''}
                     </p>
                     <h3 className="font-editorial text-xl sm:text-2xl text-[#F1EBDD] font-medium mt-2 leading-snug">
                       {article.title}
