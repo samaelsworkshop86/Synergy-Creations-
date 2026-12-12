@@ -14,6 +14,17 @@ export const BRAND_ASSETS = {
   miningVehicles: `${import.meta.env.BASE_URL}assets/aistudio/mining-vehicles.jpg`,
   badgerConstruction: `${import.meta.env.BASE_URL}assets/aistudio/badger-construction.jpg`,
   harringtonCole: `${import.meta.env.BASE_URL}assets/aistudio/harrington-cole.jpg`,
+  ironTidePowerPlant: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-power-plant.jpg`,
+  ironTideRefinery: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-refinery.jpg`,
+  ironTideGuard: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-guard.jpg`,
+  ironTideMiner: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-miner.jpg`,
+  ironTideRocketGuard: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-rocket-guard.jpg`,
+  patientZeroBack: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-back.jpg`,
+  patientZeroSide: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-side.jpg`,
+  patientZeroCivilian: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-civilian.jpg`,
+  patientZeroMilitary: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-military.jpg`,
+  patientZeroZone1: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-zone1.jpg`,
+  patientZeroZone2: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-zone2.jpg`,
 } as const;
 
 export type MockupRouteId = 'home' | 'portfolio' | 'journal' | 'about';
@@ -143,6 +154,7 @@ export interface PortfolioProject {
   visualKind: ProjectVisualKind;
   imageSrc?: string;
   featuredOnHome?: boolean;
+  gallery?: { src: string; caption: string }[];
   metaDetail: string;
   disciplineNote: string;
   deliverables: string[];
@@ -164,6 +176,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     disciplineNote:
       'Built in Google AI Studio with a locked design spec: biomass economy, threat ladder, living-city traffic and pedestrians, and phone-first controls.',
     deliverables: ['Zone 1: City (v1.0 Live)', 'Zone 2: Residential (In Progress)', 'Modular Engine Rebuild'],
+    gallery: [
+      { src: BRAND_ASSETS.patientZeroZone1, caption: 'Zone 1 — The City' },
+      { src: BRAND_ASSETS.patientZeroZone2, caption: 'Zone 2 — Residential' },
+      { src: BRAND_ASSETS.patientZeroBack, caption: 'The Infector — Back' },
+      { src: BRAND_ASSETS.patientZeroSide, caption: 'The Infector — Side' },
+      { src: BRAND_ASSETS.patientZeroCivilian, caption: 'Civilian' },
+      { src: BRAND_ASSETS.patientZeroMilitary, caption: 'Military' },
+    ],
   },
   {
     id: 'iron-tide-autonomous-command',
@@ -180,6 +200,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     disciplineNote:
       'Every model is built to one Babylon.js standard so the whole base works together in the final game. Production-gated animation: arms weld and vents smoke only while a vehicle is being built.',
     deliverables: ['Seven Approved 3D Models', 'Production Animation System', 'GitHub Model Library'],
+    gallery: [
+      { src: BRAND_ASSETS.ironTidePowerPlant, caption: 'Power Plant' },
+      { src: BRAND_ASSETS.ironTideRefinery, caption: 'Refinery' },
+      { src: BRAND_ASSETS.ironTideFactory, caption: 'Vehicle Factory' },
+    ],
   },
   {
     id: 'iron-tide-model-collection',
@@ -195,6 +220,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     disciplineNote:
       'Each model ships with its own interactive viewer — orbit, zoom, and animation controls — and is archived in GitHub byte-for-byte from the approved build.',
     deliverables: ['Interactive Model Viewers', 'Walk & Action Animation', 'Consistent Babylon.js Standard'],
+    gallery: [
+      { src: BRAND_ASSETS.ironTidePowerPlant, caption: 'Power Plant' },
+      { src: BRAND_ASSETS.ironTideRefinery, caption: 'Refinery' },
+      { src: BRAND_ASSETS.ironTideGuard, caption: 'Guard' },
+      { src: BRAND_ASSETS.ironTideMiner, caption: 'Miner — Vehicle 07' },
+      { src: BRAND_ASSETS.ironTideRocketGuard, caption: 'Rocket Guard' },
+      { src: BRAND_ASSETS.ironTideBarracks, caption: 'Barracks' },
+    ],
   },
   {
     id: 'mining-vehicles-viewer',

@@ -33,7 +33,7 @@ export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalPro
       >
         <div className="px-6 py-4 border-b border-[#222833] flex items-center justify-between gap-4">
           <span className="font-label text-xs text-[#C5AE89] uppercase tracking-wider">
-            {project.category} · {project.status} · Placeholder Concept
+            {project.category} · {project.status}{project.isPlaceholder ? ' · Placeholder Concept' : ''}
           </span>
           <button
             type="button"
@@ -54,6 +54,32 @@ export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalPro
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
+            </div>
+          )}
+
+          {project.gallery && project.gallery.length > 0 && (
+            <div>
+              <p className="font-label text-[11px] uppercase tracking-wider text-[#C5AE89] mb-2">
+                Gallery
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {project.gallery.map((item) => (
+                  <figure key={item.caption} className="space-y-1.5">
+                    <div className="aspect-[4/3] bg-[#101318] rounded-lg overflow-hidden border border-[#222833]">
+                      <img
+                        src={item.src}
+                        alt={item.caption}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                    <figcaption className="font-label text-[11px] text-[#91A9C5]">
+                      {item.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
           )}
 
