@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { JournalArticle, PortfolioProject } from '../data/presentationData';
 
 interface ProjectPreviewModalProps {
@@ -8,14 +8,40 @@ interface ProjectPreviewModalProps {
 }
 
 export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalProps) {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const lightboxImages = project
+    ? [
+        ...(project.imageSrc
+          ? [{ src: project.imageSrc, caption: project.title }]
+          : []),
+        ...(project.gallery ?? []),
+      ]
+    : [];
+
+  useEffect(() => {
+    setLightboxIndex(null);
+  }, [project]);
+
   useEffect(() => {
     if (!project) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (lightboxIndex !== null) setLightboxIndex(null);
+        else onClose();
+      }
+      if (lightboxIndex !== null && lightboxImages.length > 1) {
+        if (e.key === 'ArrowRight')
+          setLightboxIndex((lightboxIndex + 1) % lightboxImages.length);
+        if (e.key === 'ArrowLeft')
+          setLightboxIndex(
+            (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length,
+          );
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [project, onClose]);
+  }, [project, onClose, lightboxIndex, lightboxImages.length]);
 
   if (!project) return null;
 
@@ -47,14 +73,20 @@ export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalPro
 
         <div className="p-6 sm:p-8 space-y-5 max-h-[80vh] overflow-y-auto">
           {project.imageSrc && (
-            <div className="aspect-[16/10] bg-[#101318] rounded-xl overflow-hidden border border-[#222833]">
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(0)}
+              aria-label={`View larger image of ${project.title}`}
+              className="block w-full aspect-[16/10] bg-[#101318] rounded-xl overflow-hidden border border-[#222833] cursor-zoom-in"
+            >
               <img
                 src={project.imageSrc}
                 alt={project.title}
                 className="w-full h-full object-cover"
+                draggable={false}
                 referrerPolicy="no-referrer"
               />
-            </div>
+            </button>
           )}
 
           {project.gallery && project.gallery.length > 0 && (
@@ -63,17 +95,25 @@ export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalPro
                 Gallery
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {project.gallery.map((item) => (
+                {project.gallery.map((item, idx) => (
                   <figure key={item.caption} className="space-y-1.5">
-                    <div className="aspect-[4/3] bg-[#101318] rounded-lg overflow-hidden border border-[#222833]">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxIndex(idx + (project.imageSrc ? 1 : 0))
+                      }
+                      aria-label={`View larger image: ${item.caption}`}
+                      className="block w-full aspect-[4/3] bg-[#101318] rounded-lg overflow-hidden border border-[#222833] cursor-zoom-in"
+                    >
                       <img
                         src={item.src}
                         alt={item.caption}
                         className="w-full h-full object-cover"
                         loading="lazy"
+                        draggable={false}
                         referrerPolicy="no-referrer"
                       />
-                    </div>
+                    </button>
                     <figcaption className="font-label text-[11px] text-[#91A9C5]">
                       {item.caption}
                     </figcaption>
@@ -104,6 +144,73 @@ export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalPro
           </div>
         </div>
       </div>
+
+      {lightboxIndex !== null && lightboxImages[lightboxIndex] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Large view: ${lightboxImages[lightboxIndex].caption}`}
+          className="fixed inset-0 z-[60] bg-[#101318]/95 flex flex-col items-center justify-center p-4 sm:p-8"
+          onClick={(e) => {
+            e.stopPropagation();
+            setLightboxIndex(null);
+          }}
+        >
+          <button
+            type="button"
+            aria-label="Close large view"
+            className="absolute top-4 right-4 p-2 rounded-md text-[#F1EBDD] hover:bg-[#222833] transition-colors"
+            onClick={() => setLightboxIndex(null)}
+          >
+            <X className="w-6 h-6" />
+          </button>
+          <img
+            src={lightboxImages[lightboxIndex].src}
+            alt={lightboxImages[lightboxIndex].caption}
+            className="max-w-full max-h-[82vh] object-contain rounded-lg border border-[#C5AE89]/30"
+            draggable={false}
+            referrerPolicy="no-referrer"
+            onClick={(e) => e.stopPropagation()}
+          />
+          <div
+            className="mt-4 flex items-center gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {lightboxImages.length > 1 && (
+              <button
+                type="button"
+                aria-label="Previous image"
+                className="p-2 rounded-md text-[#C5AE89] hover:bg-[#222833] transition-colors"
+                onClick={() =>
+                  setLightboxIndex(
+                    (lightboxIndex - 1 + lightboxImages.length) %
+                      lightboxImages.length,
+                  )
+                }
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+            )}
+            <span className="font-label text-xs text-[#F1EBDD] uppercase tracking-wider text-center">
+              {lightboxImages[lightboxIndex].caption}
+              {lightboxImages.length > 1 &&
+                ` · ${lightboxIndex + 1} / ${lightboxImages.length}`}
+            </span>
+            {lightboxImages.length > 1 && (
+              <button
+                type="button"
+                aria-label="Next image"
+                className="p-2 rounded-md text-[#C5AE89] hover:bg-[#222833] transition-colors"
+                onClick={() =>
+                  setLightboxIndex((lightboxIndex + 1) % lightboxImages.length)
+                }
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

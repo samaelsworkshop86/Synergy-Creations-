@@ -33,6 +33,11 @@
 
   img {
     max-width: 100%;
+    /* Image protection: no drag-save, no long-press save callout, no selection */
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   h1, h2, h3, .font-display {

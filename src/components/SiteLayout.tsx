@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Menu, X } from 'lucide-react';
 import {
   BRAND_ASSETS,
@@ -258,6 +258,19 @@ interface SiteLayoutProps {
 }
 
 export function SiteLayout({ activePage, onNavigate, children }: SiteLayoutProps) {
+  // Image protection: block the right-click / long-press save menu on images.
+  useEffect(() => {
+    const blockImageMenu = (e: Event) => {
+      if ((e.target as HTMLElement).tagName === 'IMG') e.preventDefault();
+    };
+    document.addEventListener('contextmenu', blockImageMenu);
+    document.addEventListener('dragstart', blockImageMenu);
+    return () => {
+      document.removeEventListener('contextmenu', blockImageMenu);
+      document.removeEventListener('dragstart', blockImageMenu);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#101318] text-[#F1EBDD] flex flex-col">
       <SiteHeader activePage={activePage} onNavigate={onNavigate} />
