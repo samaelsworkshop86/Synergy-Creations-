@@ -25,6 +25,9 @@ export const BRAND_ASSETS = {
   patientZeroMilitary: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-military.jpg`,
   patientZeroZone1: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-zone1.jpg`,
   patientZeroZone2: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-zone2.jpg`,
+  kinetiqHero: `${import.meta.env.BASE_URL}assets/aistudio/kinetiq-hero-banner.jpg`,
+  kinetiqFlavors: `${import.meta.env.BASE_URL}assets/aistudio/kinetiq-three-flavors.jpg`,
+  kinetiqPoster: `${import.meta.env.BASE_URL}assets/aistudio/kinetiq-power-through.jpg`,
 } as const;
 
 export type MockupRouteId = 'home' | 'portfolio' | 'journal' | 'about';
@@ -261,6 +264,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     deliverables: ['Four-Page Website', 'Brand Identity System', 'Automated Deployment'],
   },
   {
+    id: 'kinetiq-performance-nutrition',
+    title: 'KINETIQ Performance Nutrition',
+    category: 'Websites',
+    status: 'Concept',
+    isPlaceholder: false,
+    summary:
+      'Premium performance nutrition brand concept: a three-page website — Home, Formula, and Company — in near-black and electric blue, built around cinematic shaker photography and honest pending formulation data.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.kinetiqHero,
+    metaDetail: 'Brand Concept Website · React + TypeScript · GitHub',
+    disciplineNote:
+      'Aaron directing, Orin on architecture and QA, Johnny 5 building in Google AI Studio. Twenty brand images separated from cluster artwork and placed across all three pages; nutrition values stay clearly pending until formulation sign-off.',
+    deliverables: ['Three-Page Website', 'Brand Image Library', 'Honest Pending-State Design'],
+    gallery: [
+      { src: BRAND_ASSETS.kinetiqHero, caption: 'KINETIQ Hero Banner' },
+      { src: BRAND_ASSETS.kinetiqFlavors, caption: 'Three Flavors' },
+      { src: BRAND_ASSETS.kinetiqPoster, caption: 'Power Through' },
+    ],
+  },
+  {
     id: 'badger-construction',
     title: 'Badger Construction',
     category: 'Websites',
@@ -326,10 +349,26 @@ export interface JournalArticle {
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
+    id: 'kinetiq-brand-build',
+    title: 'KINETIQ: Building a Performance Nutrition Brand in a Day',
+    category: 'Behind the Scenes',
+    isFeatured: true,
+    isPlaceholder: false,
+    date: 'December 2026',
+    readTime: '4 min read',
+    deck: 'From cluster artwork to a live three-page website: separating twenty brand images, catching a competitor logo before it shipped, and keeping every nutrition number honest.',
+    relatedProjectTitle: 'KINETIQ Performance Nutrition',
+    imageSrc: BRAND_ASSETS.kinetiqHero,
+    visualVariant: 'photo',
+    excerptParagraphs: [
+      'KINETIQ started as a master build prompt and four reference images. One of them carried another company\'s branding on every tub — caught in review and excluded before it ever reached the site. The remaining shots set the identity: near-black, graphite, and electric blue around a black shaker in blue smoke.',
+      'Orin\'s cluster artwork arrived as two contact sheets. We separated all twenty panels into individual photos, sent both sets into the Studio build, then phone-checked every page: a cropped poster fixed, a broken nutrition table rebuilt clean, faces uncropped, small text raised. The formula itself is still pending, so the site says so — XX placeholders instead of invented numbers.',
+    ],
+  },
+  {
     id: 'geometric-drafting-to-light',
     title: 'Building Systems That Think: From Drafting Table to Faceted Light',
     category: 'Process',
-    isFeatured: true,
     isPlaceholder: true,
     date: 'November 2026',
     readTime: '6 min read',
