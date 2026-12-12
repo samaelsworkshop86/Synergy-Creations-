@@ -8,6 +8,12 @@ export const BRAND_ASSETS = {
   journalProcess: `${import.meta.env.BASE_URL}assets/aistudio/journal-process_22706613.jpg`,
   aiVisual: `${import.meta.env.BASE_URL}assets/aistudio/portfolio_ai_visual_1796532639204.jpg`,
   musicCover: `${import.meta.env.BASE_URL}assets/aistudio/portfolio_music_cover_1796532639621.jpg`,
+  patientZero: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero.jpg`,
+  ironTideBarracks: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-barracks.jpg`,
+  ironTideFactory: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-factory.jpg`,
+  miningVehicles: `${import.meta.env.BASE_URL}assets/aistudio/mining-vehicles.jpg`,
+  badgerConstruction: `${import.meta.env.BASE_URL}assets/aistudio/badger-construction.jpg`,
+  harringtonCole: `${import.meta.env.BASE_URL}assets/aistudio/harrington-cole.jpg`,
 } as const;
 
 export type MockupRouteId = 'home' | 'portfolio' | 'journal' | 'about';
@@ -131,8 +137,8 @@ export interface PortfolioProject {
   id: string;
   title: string;
   category: Exclude<PortfolioCategory, 'All Projects'>;
-  status: Exclude<ProjectStatus, 'Completed'>; // Fictional placeholders are never marked Completed
-  isPlaceholder: true;
+  status: Exclude<ProjectStatus, 'Completed'>; // Real projects, honestly labeled
+  isPlaceholder: boolean;
   summary: string;
   visualKind: ProjectVisualKind;
   imageSrc?: string;
@@ -144,124 +150,126 @@ export interface PortfolioProject {
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: 'echo-forest',
-    title: 'Echo Forest',
+    id: 'patient-zero-biohazard',
+    title: 'Patient Zero: Biohazard',
     category: 'Games',
     status: 'In Development',
-    isPlaceholder: true,
+    isPlaceholder: false,
     featuredOnHome: true,
     summary:
-      'A narrative exploration game set in a shifting faceted forest ecosystem. Atmospheric, story-driven gameplay guided by light and resonance.',
+      'Open-world zombie infection game. You are the infector — spread the virus through a living city of 150 people, build your horde, and mutate standard zombies into Infectors, Runners, Mutators, and Brutes as the threat escalates from police to SWAT to military.',
     visualKind: 'game-image',
-    imageSrc: BRAND_ASSETS.echoForest,
-    metaDetail: 'Vertical Slice Concept · Atmospheric Exploration',
+    imageSrc: BRAND_ASSETS.patientZero,
+    metaDetail: 'Browser Game · Zone 1 Live, Zone 2 In Development',
     disciplineNote:
-      'Placeholder concept exploring environmental storytelling and low-poly faceted world art.',
-    deliverables: ['Worldbuilding Bible', 'Lighting & Mist Study', 'Diegetic Interface Prototype'],
+      'Built in Google AI Studio with a locked design spec: biomass economy, threat ladder, living-city traffic and pedestrians, and phone-first controls.',
+    deliverables: ['Zone 1: City (v1.0 Live)', 'Zone 2: Residential (In Progress)', 'Modular Engine Rebuild'],
   },
   {
-    id: 'aerial-drifter',
-    title: 'Aerial Drifter',
+    id: 'iron-tide-autonomous-command',
+    title: 'Iron Tide: Autonomous Command',
+    category: 'Games',
+    status: 'In Development',
+    isPlaceholder: false,
+    featuredOnHome: true,
+    summary:
+      '3D real-time strategy game in the Command & Conquer tradition. Command an autonomous mining operation — power plant, refinery, barracks, and vehicle factory — built model by model in Babylon.js.',
+    visualKind: 'game-image',
+    imageSrc: BRAND_ASSETS.ironTideBarracks,
+    metaDetail: '3D RTS · Babylon.js · Seven Approved Models',
+    disciplineNote:
+      'Every model is built to one Babylon.js standard so the whole base works together in the final game. Production-gated animation: arms weld and vents smoke only while a vehicle is being built.',
+    deliverables: ['Seven Approved 3D Models', 'Production Animation System', 'GitHub Model Library'],
+  },
+  {
+    id: 'iron-tide-model-collection',
+    title: 'Iron Tide Model Collection',
     category: '3D Models',
-    status: 'Concept',
-    isPlaceholder: true,
-    featuredOnHome: true,
+    status: 'In Development',
+    isPlaceholder: false,
     summary:
-      'Hard-surface faceted dirigible craft inlaid with champagne-gold wireframe seams hovering above monolithic mist-shrouded architecture.',
+      'The Iron Tide base and unit models as standalone 3D pieces: Power Plant, Refinery, Guard, Miner, Rocket Guard, Vehicle Factory, and Barracks — orange armor over gunmetal, deep electric-blue accents.',
     visualKind: 'model-3d',
-    imageSrc: BRAND_ASSETS.aerialDrifter,
-    metaDetail: 'Hard-Surface 3D Study · Wireframe & Studio Lighting',
+    imageSrc: BRAND_ASSETS.ironTideFactory,
+    metaDetail: 'Babylon.js Models · Interactive Viewers',
     disciplineNote:
-      'Placeholder 3D asset demonstrating contrast between matte charcoal hull panels and luminous gold accents.',
-    deliverables: ['Sub-D CAD Mesh', 'PBR Material Shaders', 'Interactive Turntable Rig'],
+      'Each model ships with its own interactive viewer — orbit, zoom, and animation controls — and is archived in GitHub byte-for-byte from the approved build.',
+    deliverables: ['Interactive Model Viewers', 'Walk & Action Animation', 'Consistent Babylon.js Standard'],
   },
   {
-    id: 'lumina-study',
-    title: 'Lumina Study',
-    category: 'Digital Artwork',
+    id: 'mining-vehicles-viewer',
+    title: 'Mining Vehicles 3D Viewer',
+    category: '3D Models',
     status: 'Experimental',
-    isPlaceholder: true,
-    featuredOnHome: true,
+    isPlaceholder: false,
     summary:
-      'Refractive geometric polyhedra suspended along fine golden network lines, examining internal light dispersion across dark basalt planes.',
-    visualKind: 'game-image',
-    imageSrc: BRAND_ASSETS.luminaStudy,
-    metaDetail: 'Generative Light Study · Digital Exhibition Plate',
+      'Interactive 3D viewer for two orange 6-wheel mining rigs, built from reference artwork with rotating wheels and a spinning conical drill.',
+    visualKind: 'model-3d',
+    imageSrc: BRAND_ASSETS.miningVehicles,
+    metaDetail: 'Interactive 3D Viewer · Vehicle 07',
     disciplineNote:
-      'Placeholder digital artwork study derived from the Synergy Creations faceted diamond visual language.',
-    deliverables: ['Lighting & Refraction Study', 'High-Resolution Print Plates', 'Motion Loop Concept'],
+      'An experiment in turning flat reference visuals into explorable 3D machinery without redesigning the approved model.',
+    deliverables: ['Orbit & Zoom Viewer', 'Animated Drill and Wheels', 'Mobile-First Framing'],
   },
   {
-    id: 'basalt-cartography',
-    title: 'Basalt Cartography Engine',
-    category: 'AI Projects',
-    status: 'Experimental',
-    isPlaceholder: true,
-    summary:
-      'Prompt-guided elevation synthesis translating acoustic field recordings into sculpted topographical contour plates.',
-    visualKind: 'ai-topography',
-    imageSrc: BRAND_ASSETS.aiVisual,
-    metaDetail: 'Concept + Visual Output · Diffusion & Elevation Mesh',
-    disciplineNote:
-      'Placeholder AI research piece pairing generative terrain synthesis with deterministic contour plotting.',
-    deliverables: ['Input Conditioning Pipeline', 'High-Res Contour Prints', 'Prompt Rubric Notes'],
-  },
-  {
-    id: 'atelier-monograph-web',
-    title: 'Kestrel Architectural Archive',
+    id: 'synergy-creations-website',
+    title: 'Synergy Creations Website',
     category: 'Websites',
     status: 'In Development',
-    isPlaceholder: true,
+    isPlaceholder: false,
+    featuredOnHome: true,
     summary:
-      'Editorial web monograph designed around asymmetric grid chapters, archival plates, and instant keyboard navigation.',
+      'This website: a four-page creative technology studio site — Home, Portfolio, Creative Journal, and About — designed around the Twin-Form Diamond identity and deployed from GitHub.',
     visualKind: 'website-ui',
-    metaDetail: 'Browser Concept · Editorial Typography & Grid System',
+    imageSrc: BRAND_ASSETS.heroArtwork,
+    metaDetail: 'React + TypeScript · Live on GitHub Pages',
     disciplineNote:
-      'Placeholder website design showcasing clean reading cadence and restrained monochrome-gold framing.',
-    deliverables: ['Information Architecture', 'Desktop & Mobile Mockups', 'Static React Build'],
+      'Designed in chat, built in Google AI Studio, versioned on GitHub, and auto-deployed on every push. Sticky header, working filters, phone-first responsive layout.',
+    deliverables: ['Four-Page Website', 'Brand Identity System', 'Automated Deployment'],
   },
   {
-    id: 'stillness-in-slate',
-    title: 'Stillness in Slate (LP Concept)',
-    category: 'Music & Audio',
+    id: 'badger-construction',
+    title: 'Badger Construction',
+    category: 'Websites',
     status: 'Concept',
-    isPlaceholder: true,
+    isPlaceholder: false,
     summary:
-      'Eight-track electro-acoustic suite combining modular tape loops, bowed stone resonance, and tactile vinyl packaging.',
-    visualKind: 'music-audio',
-    imageSrc: BRAND_ASSETS.musicCover,
-    metaDetail: '44:18 Total Runtime · 24-bit / 96kHz Master Concept',
+      'Professional construction business website concept: editorial, photo-led pages with clear legible typography, service pages, and quote-ready contact flow.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.badgerConstruction,
+    metaDetail: 'Business Website Concept · Editorial & Photo-Led',
     disciplineNote:
-      'Placeholder audio project uniting visual cover geometry with calm spatial sound design.',
-    deliverables: ['Cover Art Direction', 'Tracklist & Liner Notes', 'Binaural Mix Study'],
+      'Built to the studio professional website framework: three-second clarity, strong contrast, no small text, finished-product standard.',
+    deliverables: ['Homepage Design', 'Service Page Structure', 'Lead-Gen Contact Flow'],
   },
   {
-    id: 'frame-cadence-utility',
-    title: 'Cadence Grid Inspector',
-    category: 'Applications & Tools',
+    id: 'harrington-cole-architecture',
+    title: 'Harrington & Cole Architecture',
+    category: 'Websites',
+    status: 'Concept',
+    isPlaceholder: false,
+    summary:
+      'Architecture studio website concept with an editorial, gallery-led layout — large photography, restrained typography, and a portfolio-first structure.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.harringtonCole,
+    metaDetail: 'Architecture Website Concept · Gallery-Led',
+    disciplineNote:
+      'A study in letting the work carry the page: quiet chrome, generous whitespace, and type that stays readable at any age.',
+    deliverables: ['Homepage Design', 'Portfolio Gallery Structure', 'Editorial Typography System'],
+  },
+  {
+    id: 'la-photography',
+    title: 'L.A. Photography',
+    category: 'Digital Artwork',
     status: 'In Development',
-    isPlaceholder: true,
+    isPlaceholder: false,
     summary:
-      'Lightweight browser workspace for auditing typographic rhythm, optical contrast ratios, and baseline alignment.',
-    visualKind: 'app-tool-ui',
-    metaDetail: 'Desktop Web Utility · TypeScript + Canvas Overlay',
+      'Stock and event photography from Wisconsin: shot on Sony a9 bodies with 24-70mm and 70-200mm glass, published through Shutterstock, Alamy, and Adobe Stock.',
+    visualKind: 'digital-vector',
+    metaDetail: 'Stock Photography · Shutterstock · Alamy · Adobe Stock',
     disciplineNote:
-      'Placeholder internal studio tool designed to keep editorial layouts consistent across breakpoints.',
-    deliverables: ['Contrast Auditor', 'Baseline Grid Overlay', 'Token Export Spec'],
-  },
-  {
-    id: 'brass-acoustic-baffle',
-    title: 'Modular Desk Diffuser',
-    category: 'Other Creations',
-    status: 'Concept',
-    isPlaceholder: true,
-    summary:
-      'Small-batch physical studio object exploring folded matte acoustic felt and CNC-milled champagne aluminum.',
-    visualKind: 'kinetic-object',
-    metaDetail: 'Industrial Design Study · Physical Fabrication Concept',
-    disciplineNote:
-      'Placeholder cross-disciplinary creation bridging tactile studio acoustics with geometric sculpture.',
-    deliverables: ['Acoustic Simulation', 'Folded Geometry Pattern', 'Material Sample Spec'],
+      'JPEG workflow with white balance and exposure nailed in camera. Contributor portfolios under Aaron Lemay across three stock agencies.',
+    deliverables: ['Stock Photo Library', 'Event Coverage', 'Contributor Portfolios'],
   },
 ];
 
@@ -287,7 +295,7 @@ export interface JournalArticle {
   title: string;
   category: Exclude<JournalCategory, 'All'>;
   isFeatured?: boolean;
-  isPlaceholder: true;
+  isPlaceholder: boolean;
   date: string;
   readTime: string;
   deck: string;
