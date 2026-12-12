@@ -46,3 +46,5 @@ artwork, project images, and generated visuals), referenced by the code at
 
 Owned and directed by Aaron Lemay. Orin and Johnny Five contribute as AI
 collaborators; final creative authority rests with the owner.
+
+<!-- deployed via GitHub Pages -->
