@@ -1,13 +1,13 @@
 export const BRAND_ASSETS = {
-  logoSymbol: '/assets/aistudio/synergy-logo-symbol_3fa929fe.png',
-  logoWordmark: '/assets/aistudio/synergy-logo-wordmark_9467111a.png',
-  heroArtwork: '/assets/aistudio/hero-artwork_d64c88b4.jpg',
-  echoForest: '/assets/aistudio/echo-forest_5407afc5.jpg',
-  aerialDrifter: '/assets/aistudio/aerial-drifter_6394b20e.jpg',
-  luminaStudy: '/assets/aistudio/lumina-study_0254f467.jpg',
-  journalProcess: '/assets/aistudio/journal-process_22706613.jpg',
-  aiVisual: '/assets/aistudio/portfolio_ai_visual_1796532639204.jpg',
-  musicCover: '/assets/aistudio/portfolio_music_cover_1796532639621.jpg',
+  logoSymbol: `${import.meta.env.BASE_URL}assets/aistudio/synergy-logo-symbol_3fa929fe.png`,
+  logoWordmark: `${import.meta.env.BASE_URL}assets/aistudio/synergy-logo-wordmark_9467111a.png`,
+  heroArtwork: `${import.meta.env.BASE_URL}assets/aistudio/hero-artwork_d64c88b4.jpg`,
+  echoForest: `${import.meta.env.BASE_URL}assets/aistudio/echo-forest_5407afc5.jpg`,
+  aerialDrifter: `${import.meta.env.BASE_URL}assets/aistudio/aerial-drifter_6394b20e.jpg`,
+  luminaStudy: `${import.meta.env.BASE_URL}assets/aistudio/lumina-study_0254f467.jpg`,
+  journalProcess: `${import.meta.env.BASE_URL}assets/aistudio/journal-process_22706613.jpg`,
+  aiVisual: `${import.meta.env.BASE_URL}assets/aistudio/portfolio_ai_visual_1796532639204.jpg`,
+  musicCover: `${import.meta.env.BASE_URL}assets/aistudio/portfolio_music_cover_1796532639621.jpg`,
 } as const;
 
 export type MockupRouteId = 'home' | 'portfolio' | 'journal' | 'about';

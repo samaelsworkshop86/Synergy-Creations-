@@ -32,6 +32,10 @@ The production build is written to `dist/`. Any static hosting platform
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
 
+GitHub Pages is wired up in `.github/workflows/deploy.yml`: every push to
+`main` builds and deploys automatically (the build sets `GITHUB_PAGES=true`
+so asset paths resolve under `/Synergy-Creations-/`).
+
 ## Assets
 
 All site images live in one folder: `public/assets/aistudio/` (logo, hero

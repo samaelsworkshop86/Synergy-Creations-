@@ -21,8 +21,13 @@ const PAGE_TO_PATH: Record<MockupRouteId, string> = {
   about: '/about',
 };
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
 function getPageFromLocation(): MockupRouteId {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const fullPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const path = fullPath.startsWith(BASE_PATH)
+    ? fullPath.slice(BASE_PATH.length) || '/'
+    : fullPath;
   return PATH_TO_PAGE[path] ?? 'home';
 }
 
@@ -40,7 +45,7 @@ export default function App() {
   }, []);
 
   const handleNavigate = (page: MockupRouteId) => {
-    const targetPath = PAGE_TO_PATH[page];
+    const targetPath = BASE_PATH + PAGE_TO_PATH[page];
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }

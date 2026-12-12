@@ -5,6 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves the site from /Synergy-Creations-/; other hosts from /.
+    base: process.env.GITHUB_PAGES === 'true' ? '/Synergy-Creations-/' : '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
