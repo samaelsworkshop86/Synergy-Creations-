@@ -257,20 +257,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'A study in letting the work carry the page: quiet chrome, generous whitespace, and type that stays readable at any age.',
     deliverables: ['Homepage Design', 'Portfolio Gallery Structure', 'Editorial Typography System'],
   },
-  {
-    id: 'la-photography',
-    title: 'L.A. Photography',
-    category: 'Digital Artwork',
-    status: 'In Development',
-    isPlaceholder: false,
-    summary:
-      'Stock and event photography from Wisconsin: shot on Sony a9 bodies with 24-70mm and 70-200mm glass, published through Shutterstock, Alamy, and Adobe Stock.',
-    visualKind: 'digital-vector',
-    metaDetail: 'Stock Photography · Shutterstock · Alamy · Adobe Stock',
-    disciplineNote:
-      'JPEG workflow with white balance and exposure nailed in camera. Contributor portfolios under Aaron Lemay across three stock agencies.',
-    deliverables: ['Stock Photo Library', 'Event Coverage', 'Contributor Portfolios'],
-  },
 ];
 
 export type JournalCategory =
