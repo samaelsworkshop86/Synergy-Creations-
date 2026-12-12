@@ -6,8 +6,8 @@ export const BRAND_ASSETS = {
   aerialDrifter: '/assets/aistudio/aerial-drifter_6394b20e.jpg',
   luminaStudy: '/assets/aistudio/lumina-study_0254f467.jpg',
   journalProcess: '/assets/aistudio/journal-process_22706613.jpg',
-  aiVisual: '/src/assets/images/portfolio_ai_visual_1796532639204.jpg',
-  musicCover: '/src/assets/images/portfolio_music_cover_1796532639621.jpg',
+  aiVisual: '/assets/aistudio/portfolio_ai_visual_1796532639204.jpg',
+  musicCover: '/assets/aistudio/portfolio_music_cover_1796532639621.jpg',
 } as const;
 
 export type MockupRouteId = 'home' | 'portfolio' | 'journal' | 'about';

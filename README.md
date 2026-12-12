@@ -34,9 +34,9 @@ The production build is written to `dist/`. Any static hosting platform
 
 ## Assets
 
-Site images live in `public/assets/aistudio/` (logo, hero artwork, project
-images) and `src/assets/images/` (generated visuals). They are referenced by
-the code at those exact paths.
+All site images live in one folder: `public/assets/aistudio/` (logo, hero
+artwork, project images, and generated visuals), referenced by the code at
+`/assets/aistudio/...`.
 
 ## Ownership
 
