@@ -130,6 +130,16 @@ export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalPro
             <p className="font-label text-xs text-[#91A9C5] mt-1">{project.metaDetail}</p>
             <p className="text-sm text-[#F1EBDD]/90 mt-3 leading-relaxed">{project.summary}</p>
             <p className="text-xs text-[#91A9C5] mt-2 leading-relaxed">{project.disciplineNote}</p>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-4 px-5 py-3 rounded-md bg-[#C5AE89] text-[#101318] text-sm font-semibold hover:bg-[#d8c29e] transition-colors"
+              >
+                Visit Live Site ↗
+              </a>
+            )}
           </div>
 
           <div className="pt-4 border-t border-[#222833]">

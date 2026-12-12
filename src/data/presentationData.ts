@@ -157,6 +157,7 @@ export interface PortfolioProject {
   visualKind: ProjectVisualKind;
   imageSrc?: string;
   featuredOnHome?: boolean;
+  liveUrl?: string;
   gallery?: { src: string; caption: string }[];
   metaDetail: string;
   disciplineNote: string;
@@ -273,7 +274,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Premium performance nutrition brand concept: a three-page website — Home, Formula, and Company — in near-black and electric blue, built around cinematic shaker photography and honest pending formulation data.',
     visualKind: 'website-ui',
     imageSrc: BRAND_ASSETS.kinetiqHero,
-    metaDetail: 'Brand Concept Website · React + TypeScript · GitHub',
+    metaDetail: 'Brand Concept Website · React + TypeScript · Live on GitHub Pages',
+    liveUrl: 'https://samaelsworkshop86.github.io/KINETIQ/',
     disciplineNote:
       'Aaron directing, Orin on architecture and QA, Johnny 5 building in Google AI Studio. Twenty brand images separated from cluster artwork and placed across all three pages; nutrition values stay clearly pending until formulation sign-off.',
     deliverables: ['Three-Page Website', 'Brand Image Library', 'Honest Pending-State Design'],
