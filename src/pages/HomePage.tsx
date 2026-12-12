@@ -165,22 +165,35 @@ export function HomePage({
                   className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden flex flex-col justify-between group min-w-0"
                 >
                   <div>
-                    <div className="aspect-[4/3] bg-[#101318] overflow-hidden border-b border-[#222833]">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      aria-label={`View project: ${project.title}`}
+                      className="block w-full aspect-[4/3] bg-[#101318] overflow-hidden border-b border-[#222833] cursor-pointer"
+                    >
                       {project.imageSrc && (
                         <img
                           src={project.imageSrc}
                           alt={project.title}
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                          draggable={false}
                           referrerPolicy="no-referrer"
                         />
                       )}
-                    </div>
+                    </button>
                     <div className="p-4">
                       <p className="font-label text-[10px] text-[#91A9C5] uppercase tracking-wider">
-                        {project.category} · {project.status} · Placeholder
+                        {project.category} · {project.status}
+                        {project.isPlaceholder ? ' · Placeholder' : ''}
                       </p>
                       <h3 className="font-editorial text-base text-[#F1EBDD] mt-1.5 font-medium leading-snug">
-                        {project.title}
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="text-left hover:text-[#C5AE89] transition-colors"
+                        >
+                          {project.title}
+                        </button>
                       </h3>
                       <p className="text-xs text-[#91A9C5] mt-1.5 line-clamp-2 leading-relaxed">
                         {project.summary}
