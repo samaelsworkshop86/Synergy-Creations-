@@ -101,7 +101,8 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
           </div>
 
           <div
-            role="tablist"
+            role="group"
+            aria-label="Filter"
             aria-label="Journal categories"
             className="mt-8 flex items-center gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1"
           >
@@ -111,8 +112,7 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setSelectedCategory(category)}
                   className={`px-3.5 py-2 rounded-sm text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                     active

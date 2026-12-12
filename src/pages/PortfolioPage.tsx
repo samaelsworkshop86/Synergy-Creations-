@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Volume2 } from 'lucide-react';
 import {
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_PROJECTS,
@@ -13,7 +12,7 @@ interface PortfolioPageProps {
 }
 
 function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
-  if (project.imageSrc && project.visualKind !== 'music-audio') {
+  if (project.imageSrc) {
     return (
       <div className="aspect-[4/3] bg-[#101318] overflow-hidden border-b border-[#222833]">
         <img
@@ -24,46 +23,6 @@ function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
           draggable={false}
           referrerPolicy="no-referrer"
         />
-      </div>
-    );
-  }
-
-  if (project.visualKind === 'music-audio' && project.imageSrc) {
-    return (
-      <div className="aspect-[4/3] bg-[#101318] p-4 flex flex-col justify-between border-b border-[#222833]">
-        <div className="flex items-center gap-3.5">
-          <img
-            src={project.imageSrc}
-            alt={project.title}
-            className="w-20 h-20 rounded-sm object-cover border border-[#C5AE89]/25 shrink-0"
-            referrerPolicy="no-referrer"
-          />
-          <div className="min-w-0">
-            <p className="font-label text-[10px] text-[#C5AE89] uppercase tracking-wider">
-              Audio Release Concept
-            </p>
-            <p className="font-editorial text-sm text-[#F1EBDD] truncate mt-0.5">
-              01. Basalt Resonance
-            </p>
-            <p className="font-label text-[11px] text-[#91A9C5] mt-1 tabular-nums">
-              05:42 · 74 BPM · 24-bit WAV
-            </p>
-          </div>
-        </div>
-        <div className="mt-3 pt-3 border-t border-[#222833] flex items-center gap-2.5">
-          <Volume2 className="w-3.5 h-3.5 text-[#C5AE89] shrink-0" />
-          <div className="flex-1 flex items-end gap-1 h-6" aria-hidden="true">
-            {[35, 62, 48, 84, 95, 58, 70, 42, 76, 88, 52, 64, 38, 72, 90, 46, 60, 32].map(
-              (h, idx) => (
-                <span
-                  key={idx}
-                  className="flex-1 rounded-xs bg-[#C5AE89]/55"
-                  style={{ height: `${h}%` }}
-                />
-              ),
-            )}
-          </div>
-        </div>
       </div>
     );
   }
@@ -227,7 +186,8 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
           </div>
 
           <div
-            role="tablist"
+            role="group"
+            aria-label="Filter"
             aria-label="Portfolio categories"
             className="mt-8 flex items-center gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1"
           >
@@ -237,8 +197,7 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setSelectedCategory(category)}
                   className={`px-3.5 py-2 rounded-sm text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                     active
