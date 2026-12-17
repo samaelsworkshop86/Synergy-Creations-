@@ -187,7 +187,6 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
 
           <div
             role="group"
-            aria-label="Filter"
             aria-label="Portfolio categories"
             className="mt-8 flex items-center gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1"
           >
