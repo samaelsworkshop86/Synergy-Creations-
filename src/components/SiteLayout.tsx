@@ -22,7 +22,7 @@ export function GoldDiamondKicker({
       />
       <span
         className={`font-label uppercase text-[#C5AE89] ${
-          compact ? 'text-[10px] tracking-[0.2em]' : 'text-[11px] tracking-[0.22em]'
+          compact ? 'text-[11px] tracking-[0.2em]' : 'text-[11px] tracking-[0.22em]'
         }`}
       >
         {label}
@@ -85,7 +85,7 @@ export function SiteHeader({ activePage, onNavigate }: SiteHeaderProps) {
             <span className="font-editorial text-sm sm:text-[15px] tracking-[0.2em] uppercase text-[#F1EBDD] block leading-none whitespace-nowrap">
               Synergy
             </span>
-            <span className="font-editorial text-[9px] sm:text-[10px] tracking-[0.32em] uppercase text-[#F1EBDD]/80 block mt-1 leading-none whitespace-nowrap">
+            <span className="font-editorial text-[11px] tracking-[0.26em] uppercase text-[#F1EBDD]/90 block mt-1 leading-none whitespace-nowrap">
               Creations
             </span>
           </div>
@@ -201,7 +201,7 @@ export function SiteFooter({ activePage, onNavigate }: SiteFooterProps) {
           </div>
 
           <div className="md:col-span-3 min-w-0">
-            <p className="font-label text-[10px] uppercase tracking-[0.18em] text-[#C5AE89] mb-3">
+            <p className="font-label text-[11px] uppercase tracking-[0.18em] text-[#C5AE89] mb-3">
               Navigation
             </p>
             <ul className="space-y-2">
@@ -228,21 +228,21 @@ export function SiteFooter({ activePage, onNavigate }: SiteFooterProps) {
           </div>
 
           <div className="md:col-span-4 min-w-0">
-            <p className="font-label text-[10px] uppercase tracking-[0.18em] text-[#C5AE89] mb-3">
+            <p className="font-label text-[11px] uppercase tracking-[0.18em] text-[#C5AE89] mb-3">
               Connect (Placeholders)
             </p>
             <ul className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-[#F1EBDD]/85">
               {PLACEHOLDER_SOCIALS.map((s) => (
                 <li key={s.channel} className="min-w-0">
                   <span className="block font-medium">{s.channel}</span>
-                  <span className="font-label text-[10px] text-[#91A9C5]">Placeholder</span>
+                  <span className="font-label text-[11px] text-[#91A9C5]">Placeholder</span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 pt-5 border-t border-[#222833] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-label text-[10px] tracking-[0.14em] uppercase text-[#91A9C5]/80">
+        <div className="mt-10 pt-5 border-t border-[#222833] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-label text-[11px] tracking-[0.14em] uppercase text-[#91A9C5]">
           <span>Synergy Creations · Creative Technology Studio</span>
           <span>Where ideas become creations.</span>
         </div>

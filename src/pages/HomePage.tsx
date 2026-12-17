@@ -81,6 +81,8 @@ export function HomePage({
             src={BRAND_ASSETS.heroArtwork}
             alt="Dark faceted geometric forms with fine gold network lines and glowing faceted diamond"
             className="w-full h-full object-cover object-[72%_center]"
+            fetchPriority="high"
+            decoding="async"
             referrerPolicy="no-referrer"
           />
           <div
@@ -94,6 +96,8 @@ export function HomePage({
           src={BRAND_ASSETS.heroArtwork}
           alt="Dark faceted geometric forms with fine gold network lines and glowing faceted diamond"
           className="hidden md:block absolute inset-0 w-full h-full object-cover object-center"
+          fetchPriority="high"
+          decoding="async"
           referrerPolicy="no-referrer"
         />
         <div
@@ -138,15 +142,15 @@ export function HomePage({
         <GoldNetworkLines className="absolute -top-4 right-0 w-[420px] h-[260px] opacity-80" />
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start min-w-0">
-          {/* Featured Creations (3 Placeholder Projects) */}
+          {/* Featured Creations */}
           <div className="lg:col-span-7 min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
               <div>
                 <h2 className="font-editorial text-2xl sm:text-3xl text-[#F1EBDD] font-medium">
                   Featured <em className="italic text-[#C5AE89] font-normal">Creations</em>
                 </h2>
-                <p className="font-label text-[10px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
-                  Curated Work · Placeholder Projects
+                <p className="font-label text-[11px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
+                  Curated Work · Selected Projects
                 </p>
               </div>
               <button
@@ -176,13 +180,15 @@ export function HomePage({
                           src={project.imageSrc}
                           alt={project.title}
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                          loading="lazy"
+                          decoding="async"
                           draggable={false}
                           referrerPolicy="no-referrer"
                         />
                       )}
                     </button>
                     <div className="p-4">
-                      <p className="font-label text-[10px] text-[#91A9C5] uppercase tracking-wider">
+                      <p className="font-label text-[11px] text-[#91A9C5] uppercase tracking-wider">
                         {project.category} · {project.status}
                         {project.isPlaceholder ? ' · Placeholder' : ''}
                       </p>
@@ -219,7 +225,7 @@ export function HomePage({
             <h2 className="font-editorial text-2xl sm:text-3xl text-[#F1EBDD] font-medium">
               Creative <em className="italic text-[#C5AE89] font-normal">Capabilities</em>
             </h2>
-            <p className="font-label text-[10px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5 mb-7">
+            <p className="font-label text-[11px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5 mb-7">
               Disciplines &amp; Specialties
             </p>
 
@@ -253,7 +259,7 @@ export function HomePage({
                 <h2 className="font-editorial text-2xl sm:text-3xl text-[#F1EBDD] font-medium">
                   Inside the <em className="italic text-[#C5AE89] font-normal">Creative Process</em>
                 </h2>
-                <p className="font-label text-[10px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
+                <p className="font-label text-[11px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
                   Creative Journal · Latest Placeholder Entry
                 </p>
               </div>
@@ -278,6 +284,8 @@ export function HomePage({
                     src={latestArticle.imageSrc}
                     alt={latestArticle.title}
                     className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     referrerPolicy="no-referrer"
                   />
@@ -285,7 +293,7 @@ export function HomePage({
               </button>
               <div className="sm:col-span-7 p-6 flex flex-col justify-between">
                 <div>
-                  <p className="font-label text-[10px] uppercase tracking-wider text-[#91A9C5]">
+                  <p className="font-label text-[11px] uppercase tracking-wider text-[#91A9C5]">
                     Journal · {latestArticle.date} · {latestArticle.readTime}{latestArticle.isPlaceholder ? ' · Placeholder' : ''}
                   </p>
                   <h3 className="font-editorial text-lg text-[#F1EBDD] font-medium mt-2 leading-snug">
@@ -309,7 +317,7 @@ export function HomePage({
                   >
                     Read Article →
                   </button>
-                  <span className="font-label text-[10px] text-[#91A9C5]">
+                  <span className="font-label text-[11px] text-[#91A9C5]">
                     {latestArticle.category}
                   </span>
                 </div>
@@ -323,7 +331,7 @@ export function HomePage({
               <h2 className="font-editorial text-2xl sm:text-3xl text-[#F1EBDD] font-medium">
                 Beyond the <em className="italic text-[#C5AE89] font-normal">Expected</em>
               </h2>
-              <p className="font-label text-[10px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
+              <p className="font-label text-[11px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
                 Experiments · Prototypes &amp; Concepts
               </p>
             </div>
@@ -334,7 +342,7 @@ export function HomePage({
                   key={exp.title}
                   className="bg-[#171C24] border border-[#222833] rounded-sm p-5"
                 >
-                  <p className="font-label text-[10px] uppercase tracking-wider text-[#C5AE89]">
+                  <p className="font-label text-[11px] uppercase tracking-wider text-[#C5AE89]">
                     {exp.status}
                   </p>
                   <h3 className="font-editorial text-lg text-[#F1EBDD] font-medium mt-1">

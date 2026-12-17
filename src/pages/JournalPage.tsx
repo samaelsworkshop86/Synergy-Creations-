@@ -20,6 +20,8 @@ function ArticleVisual({ article }: { article: JournalArticle }) {
         src={article.imageSrc}
         alt={article.title}
         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+        loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
       />
     );
@@ -28,14 +30,14 @@ function ArticleVisual({ article }: { article: JournalArticle }) {
   if (article.visualVariant === 'typography') {
     return (
       <div className="w-full h-full bg-[#101318] p-6 flex flex-col justify-between">
-        <span className="font-label text-[10px] text-[#C5AE89] uppercase tracking-widest">
+        <span className="font-label text-[11px] text-[#C5AE89] uppercase tracking-widest">
           Type Specimen · Contrast 14.2:1
         </span>
         <p className="font-editorial text-2xl italic text-[#F1EBDD] leading-snug">
           Aa Bb Cc — Warm ivory ink calibrated for{' '}
           <span className="text-[#C5AE89]">obsidian</span> canvases.
         </p>
-        <span className="font-label text-[10px] text-[#91A9C5]">
+        <span className="font-label text-[11px] text-[#91A9C5]">
           Fraunces · #F1EBDD on #101318
         </span>
       </div>
@@ -102,7 +104,6 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
 
           <div
             role="group"
-            aria-label="Filter"
             aria-label="Journal categories"
             className="mt-8 flex items-center gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1"
           >
@@ -203,7 +204,7 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
                     <ArticleVisual article={article} />
                   </button>
                   <div className="p-6">
-                    <p className="font-label text-[10px] text-[#91A9C5] uppercase tracking-wider">
+                    <p className="font-label text-[11px] text-[#91A9C5] uppercase tracking-wider">
                       {article.category} · {article.date} · {article.readTime}{article.isPlaceholder ? ' · Placeholder Article' : ''}
                     </p>
                     <h3 className="font-editorial text-xl sm:text-2xl text-[#F1EBDD] font-medium mt-2 leading-snug">

@@ -76,7 +76,7 @@ export function AboutPage() {
                     : 'bg-[#101318] border-[#222833]'
                 }`}
               >
-                <p className="font-label text-[10px] uppercase tracking-wider text-[#C5AE89]">
+                <p className="font-label text-[11px] uppercase tracking-wider text-[#C5AE89]">
                   {member.badge}
                 </p>
                 <h3 className="font-editorial text-2xl text-[#F1EBDD] font-medium mt-2">
@@ -114,7 +114,7 @@ export function AboutPage() {
                   className="bg-[#101318] border border-[#222833] rounded-sm px-4 py-3 text-center"
                 >
                   <p className="text-xs text-[#F1EBDD] font-medium">{s.channel}</p>
-                  <p className="font-label text-[10px] text-[#91A9C5] mt-0.5">Placeholder</p>
+                  <p className="font-label text-[11px] text-[#91A9C5] mt-0.5">Placeholder</p>
                 </div>
               ))}
             </div>
