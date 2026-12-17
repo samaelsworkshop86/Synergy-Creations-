@@ -70,6 +70,12 @@
   scrollbar-width: none;
 }
 
+/* Visible keyboard focus everywhere, not only where a component opts in. */
+:focus-visible {
+  outline: 2px solid #C5AE89;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -78,5 +84,10 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Card artwork must not zoom on hover when reduced motion is requested. */
+  .group:hover img {
+    transform: none !important;
   }
 }

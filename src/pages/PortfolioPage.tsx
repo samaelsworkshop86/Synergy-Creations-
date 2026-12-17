@@ -20,6 +20,7 @@ function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
           alt={project.title}
           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
           loading="lazy"
+          decoding="async"
           draggable={false}
           referrerPolicy="no-referrer"
         />
@@ -32,8 +33,8 @@ function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
       <div className="aspect-[4/3] bg-[#101318] p-4 flex flex-col justify-between border-b border-[#222833]">
         <div className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden h-full flex flex-col">
           <div className="px-3 py-1.5 bg-[#13171E] border-b border-[#222833] flex items-center justify-between">
-            <span className="font-label text-[9px] text-[#91A9C5]">kestrel.archive</span>
-            <span className="font-label text-[9px] text-[#C5AE89]">Browser View</span>
+            <span className="font-label text-[11px] text-[#91A9C5]">kestrel.archive</span>
+            <span className="font-label text-[11px] text-[#C5AE89]">Browser View</span>
           </div>
           <div className="p-3.5 flex-1 grid grid-cols-12 gap-3 items-center">
             <div className="col-span-7 space-y-2">
@@ -88,7 +89,7 @@ function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
     return (
       <div className="aspect-[4/3] bg-[#101318] p-4 border-b border-[#222833]">
         <div className="h-full bg-[#171C24] border border-[#222833] rounded-sm p-3 flex flex-col justify-between">
-          <div className="flex items-center justify-between font-label text-[9px] text-[#91A9C5] border-b border-[#222833] pb-2">
+          <div className="flex items-center justify-between font-label text-[11px] text-[#91A9C5] border-b border-[#222833] pb-2">
             <span>Cadence Grid Inspector</span>
             <span className="text-[#C5AE89]">AA 14.2:1</span>
           </div>
@@ -103,7 +104,7 @@ function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between font-label text-[9px] text-[#91A9C5]">
+          <div className="flex items-center justify-between font-label text-[11px] text-[#91A9C5]">
             <span>Baseline 8px</span>
             <span>Measure 68ch</span>
           </div>
@@ -145,12 +146,14 @@ function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
           src={project.imageSrc}
           alt={project.title}
           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
         />
       )}
       {project.visualKind === 'ai-topography' && (
         <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-[#101318]/90 border border-[#C5AE89]/25 px-2.5 py-1.5 rounded-sm">
-          <p className="font-label text-[9px] text-[#C5AE89]">
+          <p className="font-label text-[11px] text-[#C5AE89]">
             Concept: Field Audio → Topographical Elevation Plate
           </p>
         </div>
@@ -187,7 +190,6 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
 
           <div
             role="group"
-            aria-label="Filter"
             aria-label="Portfolio categories"
             className="mt-8 flex items-center gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1"
           >
@@ -232,7 +234,7 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
                     <ProjectVisualPreview project={project} />
                   </button>
                   <div className="p-5 sm:p-6">
-                    <p className="font-label text-[10px] text-[#91A9C5] uppercase tracking-wider">
+                    <p className="font-label text-[11px] text-[#91A9C5] uppercase tracking-wider">
                       {project.category} · {project.status}
                       {project.isPlaceholder ? ' · Placeholder' : ''}
                     </p>
@@ -251,7 +253,7 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
                   </div>
                 </div>
                 <div className="px-5 sm:px-6 pb-5 pt-3 flex items-center justify-between border-t border-[#222833]/70">
-                  <span className="font-label text-[10px] text-[#91A9C5]/80">
+                  <span className="font-label text-[11px] text-[#91A9C5]">
                     {project.isPlaceholder ? 'Placeholder Concept' : project.metaDetail.split('·')[0].trim()}
                   </span>
                   <button

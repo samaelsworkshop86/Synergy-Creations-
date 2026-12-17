@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import {
   JOURNAL_ARTICLES,
@@ -26,6 +26,25 @@ function GalleryLightbox({
   onClose: () => void;
   onIndex: (i: number) => void;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // On open: remember the invoking control, move focus into the dialog,
+  // lock background scroll. On close: restore scroll and return focus to
+  // the invoking control so keyboard users land where they left off.
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (previouslyFocused && document.contains(previouslyFocused)) {
+        previouslyFocused.focus();
+      }
+    };
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -33,13 +52,28 @@ function GalleryLightbox({
         onIndex((index + 1) % images.length);
       if (images.length > 1 && e.key === 'ArrowLeft')
         onIndex((index - 1 + images.length) % images.length);
+      if (e.key === 'Tab' && dialogRef.current) {
+        // Focus trap: keep Tab / Shift+Tab cycling inside the dialog.
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (active === last || !dialogRef.current.contains(active))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, [index, images.length, onClose, onIndex]);
 
   const current = images[index];
@@ -47,6 +81,7 @@ function GalleryLightbox({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Large view: ${current.caption}`}
@@ -54,6 +89,7 @@ function GalleryLightbox({
       onClick={onClose}
     >
       <button
+        ref={closeRef}
         type="button"
         aria-label="Close large view"
         className="absolute top-4 right-4 p-2 rounded-md text-[#F1EBDD] hover:bg-[#222833] transition-colors"
@@ -66,6 +102,7 @@ function GalleryLightbox({
         alt={current.caption}
         className="max-w-full max-h-[82vh] object-contain rounded-lg border border-[#C5AE89]/30"
         draggable={false}
+        decoding="async"
         referrerPolicy="no-referrer"
         onClick={(e) => e.stopPropagation()}
       />
@@ -83,7 +120,7 @@ function GalleryLightbox({
             <ChevronLeft className="w-6 h-6" />
           </button>
         )}
-        <span className="font-label text-xs text-[#F1EBDD] uppercase tracking-wider text-center">
+        <span className="font-label text-sm text-[#F1EBDD] uppercase tracking-wider text-center">
           {current.caption}
           {images.length > 1 && ` · ${index + 1} / ${images.length}`}
         </span>
