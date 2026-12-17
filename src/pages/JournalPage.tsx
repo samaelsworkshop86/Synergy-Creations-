@@ -95,14 +95,13 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
               <em className="italic text-[#C5AE89] font-normal">Studio Notes</em>
             </h1>
             <p className="text-xs sm:text-sm text-[#91A9C5] max-w-sm leading-relaxed">
-              Placeholder essays documenting creative methodology, studio research, and technical
-              experiments across disciplines.
+              Studio notes documenting creative methodology, research, and technical experiments
+              across the projects taking shape in the studio.
             </p>
           </div>
 
           <div
             role="group"
-            aria-label="Filter"
             aria-label="Journal categories"
             className="mt-8 flex items-center gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1"
           >
