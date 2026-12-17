@@ -260,7 +260,7 @@ export function HomePage({
                   Inside the <em className="italic text-[#C5AE89] font-normal">Creative Process</em>
                 </h2>
                 <p className="font-label text-[11px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
-                  Creative Journal · Latest Placeholder Entry
+                  Creative Journal · Latest Entry
                 </p>
               </div>
               <button

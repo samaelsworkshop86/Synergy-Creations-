@@ -76,7 +76,7 @@ const routes = [
     path: 'journal',
     title: 'Creative Journal — Synergy Creations',
     description:
-      'Process, research, and studio notes from Synergy Creations. Placeholder essays are labeled as placeholders.',
+      'Process, research, and studio notes from Synergy Creations — how real projects were built, verified, and shipped.',
   },
   {
     path: 'about',
@@ -93,7 +93,7 @@ const routes = [
   ...articles.map((a) => ({
     path: `journal/${a.id}`,
     title: `${a.title} — Synergy Creations`,
-    description: truncate(`${a.isPlaceholder ? 'Placeholder article. ' : ''}${a.deck ?? a.title}`),
+    description: truncate(a.deck ?? a.title),
     image: a.image,
   })),
 ];

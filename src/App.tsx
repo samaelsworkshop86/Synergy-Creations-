@@ -33,7 +33,7 @@ const PAGE_DESCRIPTIONS: Record<MockupRouteId, string> = {
   portfolio:
     'Real creations across websites, games, and 3D modeling — built by Aaron, Orin, and Johnny Five together.',
   journal:
-    'Process, research, and studio notes from Synergy Creations. Placeholder essays are labeled as placeholders.',
+    'Process, research, and studio notes from Synergy Creations — how real projects were built, verified, and shipped.',
   about:
     'Where ideas become creations — guided by human direction. The studio, its philosophy, and how Aaron, Orin, and Johnny Five work together.',
 };
@@ -103,7 +103,7 @@ export default function App() {
       route.kind === 'project'
         ? route.project.summary
         : route.kind === 'article'
-          ? `${route.article.isPlaceholder ? 'Placeholder article. ' : ''}${route.article.deck}`
+          ? route.article.deck
           : PAGE_DESCRIPTIONS[route.page],
     );
     const path =

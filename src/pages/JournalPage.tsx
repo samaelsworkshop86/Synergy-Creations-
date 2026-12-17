@@ -97,8 +97,8 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
               <em className="italic text-[#C5AE89] font-normal">Studio Notes</em>
             </h1>
             <p className="text-xs sm:text-sm text-[#91A9C5] max-w-sm leading-relaxed">
-              Placeholder essays documenting creative methodology, studio research, and technical
-              experiments across disciplines.
+              Real build stories from Synergy Creations: how projects were designed, verified,
+              and shipped.
             </p>
           </div>
 

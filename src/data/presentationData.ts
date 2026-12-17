@@ -1,14 +1,10 @@
 export const BRAND_ASSETS = {
   logoSymbol: `${import.meta.env.BASE_URL}assets/aistudio/synergy-logo-symbol_3fa929fe.png`,
-  logoWordmark: `${import.meta.env.BASE_URL}assets/aistudio/synergy-logo-wordmark_9467111a.png`,
   heroArtwork: `${import.meta.env.BASE_URL}assets/aistudio/hero-artwork_d64c88b4.jpg`,
   echoForest: `${import.meta.env.BASE_URL}assets/aistudio/echo-forest_5407afc5.jpg`,
   aerialDrifter: `${import.meta.env.BASE_URL}assets/aistudio/aerial-drifter_6394b20e.jpg`,
-  luminaStudy: `${import.meta.env.BASE_URL}assets/aistudio/lumina-study_0254f467.jpg`,
   journalProcess: `${import.meta.env.BASE_URL}assets/aistudio/journal-process_22706613.jpg`,
   aiVisual: `${import.meta.env.BASE_URL}assets/aistudio/portfolio_ai_visual_1796532639204.jpg`,
-  musicCover: `${import.meta.env.BASE_URL}assets/aistudio/portfolio_music_cover_1796532639621.jpg`,
-  patientZero: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero.jpg`,
   ironTideBarracks: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-barracks.jpg`,
   ironTideFactory: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-factory.jpg`,
   miningVehicles: `${import.meta.env.BASE_URL}assets/aistudio/mining-vehicles.jpg`,
@@ -309,22 +305,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
 ];
 
-export type JournalCategory =
-  | 'All'
-  | 'Process'
-  | 'Research'
-  | 'Behind the Scenes'
-  | 'Tutorials'
-  | 'Experiments';
+export type JournalCategory = 'All' | 'Behind the Scenes';
 
-export const JOURNAL_CATEGORIES: JournalCategory[] = [
-  'All',
-  'Process',
-  'Research',
-  'Behind the Scenes',
-  'Tutorials',
-  'Experiments',
-];
+export const JOURNAL_CATEGORIES: JournalCategory[] = ['All', 'Behind the Scenes'];
 
 export interface JournalArticle {
   id: string;
@@ -376,81 +359,6 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     excerptParagraphs: [
       'KINETIQ started as a master build prompt and four reference images. One of them carried another company\'s branding on every tub — caught in review and excluded before it ever reached the site. The remaining shots set the identity: near-black, graphite, and electric blue around a black shaker in blue smoke.',
       'Orin\'s cluster artwork arrived as two contact sheets. We separated all twenty panels into individual photos, sent both sets into the Studio build, then phone-checked every page: a cropped poster fixed, a broken nutrition table rebuilt clean, faces uncropped, small text raised. The formula itself is still pending, so the site says so — XX placeholders instead of invented numbers.',
-    ],
-  },
-  {
-    id: 'geometric-drafting-to-light',
-    title: 'Building Systems That Think: From Drafting Table to Faceted Light',
-    category: 'Process',
-    isPlaceholder: true,
-    date: 'November 2026',
-    readTime: '6 min read',
-    deck: 'How hand-drawn gold wireframe studies and faceted crystal prototypes guide the proportions, shadow depth, and restraint of our digital creations.',
-    relatedProjectTitle: 'Lumina Study',
-    imageSrc: BRAND_ASSETS.journalProcess,
-    visualVariant: 'photo',
-    excerptParagraphs: [
-      'Before writing a single shader or placing a frame in layout software, geometric forms reveal their logic fastest on heavy black drafting paper ruled in fine champagne-gold linework.',
-      'Studying how physical light passes through a faceted diamond crystal shows where edges catch warmth and where obsidian planes should recede into quiet shadow.',
-    ],
-  },
-  {
-    id: 'restraint-in-generative-topography',
-    title: 'Designing Deterministic Guardrails for Generative Terrain',
-    category: 'Research',
-    isPlaceholder: true,
-    date: 'October 2026',
-    readTime: '5 min read',
-    deck: 'Pairing AI-assisted visual synthesis with strict vector contour rules so outputs remain cohesive, legible, and artist-directed.',
-    relatedProjectTitle: 'Basalt Cartography Engine',
-    imageSrc: BRAND_ASSETS.aiVisual,
-    visualVariant: 'topography',
-    excerptParagraphs: [
-      'Raw generative output often drifts toward visual noise. By constraining elevation fields to fixed contour intervals and a four-stop tonal ramp, creative direction stays anchored in studio intent.',
-    ],
-  },
-  {
-    id: 'editorial-type-dark-surfaces',
-    title: 'Optical Weight Compensation for Serifs on Near-Black Screens',
-    category: 'Tutorials',
-    isPlaceholder: true,
-    date: 'October 2026',
-    readTime: '4 min read',
-    deck: 'Practical guidelines for tuning Fraunces display headings, Manrope body line-height, and warm ivory contrast on #101318 canvases.',
-    relatedProjectTitle: 'Kestrel Architectural Archive',
-    visualVariant: 'typography',
-    excerptParagraphs: [
-      'Pure white text on pure black introduces halation that tires the eye. Shifting to warm ivory (#F1EBDD) over near-black (#101318) softens glare while preserving crisp editorial contrast.',
-    ],
-  },
-  {
-    id: 'echo-forest-atmosphere',
-    title: 'Shaping Faceted Ecosystems and Light Shafts in Echo Forest',
-    category: 'Behind the Scenes',
-    isPlaceholder: true,
-    date: 'September 2026',
-    readTime: '7 min read',
-    deck: 'Balancing low-poly geometric foliage against volumetric slate-blue mist and warm directional rays without cluttering the viewport.',
-    relatedProjectTitle: 'Echo Forest',
-    imageSrc: BRAND_ASSETS.echoForest,
-    visualVariant: 'photo',
-    excerptParagraphs: [
-      'When environmental light and architectural rhythm lead the player naturally, screen overlays can step back into a whisper.',
-    ],
-  },
-  {
-    id: 'aerial-drifter-seams',
-    title: 'Wireframe Surface Discipline on Hard-Surface Hull Geometry',
-    category: 'Experiments',
-    isPlaceholder: true,
-    date: 'September 2026',
-    readTime: '3 min read',
-    deck: 'Testing how subtle champagne-gold panel seams define silhouette readability across mist-shrouded aerial scenes.',
-    relatedProjectTitle: 'Aerial Drifter',
-    imageSrc: BRAND_ASSETS.aerialDrifter,
-    visualVariant: 'geometric',
-    excerptParagraphs: [
-      'A restrained accent line traced along structural hull seams gives dark faceted forms crisp definition against overcast horizons.',
     ],
   },
 ];
