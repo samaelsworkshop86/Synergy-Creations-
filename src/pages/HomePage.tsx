@@ -138,7 +138,7 @@ export function HomePage({
         <GoldNetworkLines className="absolute -top-4 right-0 w-[420px] h-[260px] opacity-80" />
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start min-w-0">
-          {/* Featured Creations (3 Placeholder Projects) */}
+          {/* Featured Creations (Selected Projects) */}
           <div className="lg:col-span-7 min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
               <div>
@@ -146,7 +146,7 @@ export function HomePage({
                   Featured <em className="italic text-[#C5AE89] font-normal">Creations</em>
                 </h2>
                 <p className="font-label text-[10px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
-                  Curated Work · Placeholder Projects
+                  Selected Work · Current Projects
                 </p>
               </div>
               <button
@@ -254,7 +254,7 @@ export function HomePage({
                   Inside the <em className="italic text-[#C5AE89] font-normal">Creative Process</em>
                 </h2>
                 <p className="font-label text-[10px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
-                  Creative Journal · Latest Placeholder Entry
+                  Creative Journal · Latest Studio Entry
                 </p>
               </div>
               <button
