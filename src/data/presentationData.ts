@@ -28,6 +28,10 @@ export const BRAND_ASSETS = {
   kinetiqHero: `${import.meta.env.BASE_URL}assets/aistudio/kinetiq-hero-banner.jpg`,
   kinetiqFlavors: `${import.meta.env.BASE_URL}assets/aistudio/kinetiq-three-flavors.jpg`,
   kinetiqPoster: `${import.meta.env.BASE_URL}assets/aistudio/kinetiq-power-through.jpg`,
+  evercrestHero: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/hero-terraced-patio-firepit_583df137.jpg',
+  evercrestPool: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/pool-patio-outdoor-living_49c31964.jpg',
+  evercrestPergola: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/pergola-fireplace_1d37abbe.jpg',
+  evercrestStonePath: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/stone-path-luxury-home_514c7aaf.jpg',
 } as const;
 
 export type MockupRouteId = 'home' | 'portfolio' | 'journal' | 'about';
@@ -252,6 +256,28 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
   },
   {
+    id: 'evercrest-outdoor-living',
+    title: 'Evercrest Outdoor Living',
+    category: 'Websites',
+    status: 'Concept',
+    isPlaceholder: false,
+    summary:
+      'Premium landscaping website concept for a fictional outdoor living company: four pages — Home, Services, Our Work, and About & Contact — in deep forest green, warm ivory, and muted gold, built around terraced stone patios, fire pits, and editorial garden photography.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.evercrestHero,
+    metaDetail: 'Landscaping Website Concept · React + TypeScript · Live on GitHub Pages',
+    liveUrl: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/',
+    disciplineNote:
+      'Aaron directing, Johnny 5 building in Google AI Studio from an approved homepage mockup and his supplied photography. Interactive before-and-after sliders, a filterable 15-project gallery with lightbox, and an honest demonstration estimate form — Evercrest is a fictional showcase, so contact details and portfolio entries are labeled placeholders, never invented customers or jobs.',
+    deliverables: ['Four-Page Website', 'Before-and-After Sliders', 'Filterable Gallery with Lightbox', 'Demonstration Estimate Form'],
+    gallery: [
+      { src: BRAND_ASSETS.evercrestHero, caption: 'Terraced Stone Patio and Fire Pit' },
+      { src: BRAND_ASSETS.evercrestPool, caption: 'Pool Patio Outdoor Living' },
+      { src: BRAND_ASSETS.evercrestPergola, caption: 'Pergola Fireplace Lounge' },
+      { src: BRAND_ASSETS.evercrestStonePath, caption: 'Stone Path to Luxury Home' },
+    ],
+  },
+  {
     id: 'badger-construction',
     title: 'Badger Construction',
     category: 'Websites',
@@ -317,6 +343,23 @@ export interface JournalArticle {
 }
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
+  {
+    id: 'evercrest-outdoor-living-build',
+    title: 'Evercrest Outdoor Living: A Landscaping Website from Mockup to Live Link',
+    category: 'Behind the Scenes',
+    isPlaceholder: false,
+    date: 'December 2026',
+    readTime: '4 min read',
+    deck: 'An approved homepage mockup, twenty-one supplied photographs, and two collages broken into tiles: building a four-page premium landscaping site in Google AI Studio, verifying every page live, then publishing it on GitHub Pages.',
+    relatedProjectTitle: 'Evercrest Outdoor Living',
+    imageSrc: BRAND_ASSETS.evercrestHero,
+    liveUrl: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/',
+    visualVariant: 'photo',
+    excerptParagraphs: [
+      'Evercrest started the way our websites now start: an example homepage image first — terraced stone patio, fire pit, deep forest green and muted gold — approved before a line of code existed. Aaron supplied the gold-leaf logo and batches of landscaping photography, including two 4x4 collages that were separated into individual tiles so no collage ever shipped on the site.',
+      'The build went into Google AI Studio with the mockup attached as the design to follow. Every page was then checked live at phone width: navigation, six services, draggable before-and-after sliders, gallery filters, lightbox, and the estimate form. Two defects were caught and fixed — a duplicated service number and a lightbox close button that vanished on small screens. Evercrest is a fictional demonstration company, so the site says so plainly: placeholder contact details, demonstration portfolio entries, and a form that never claims a request was delivered.',
+    ],
+  },
   {
     id: 'kinetiq-brand-build',
     title: 'KINETIQ: Building a Performance Nutrition Brand in a Day',
