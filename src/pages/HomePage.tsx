@@ -70,7 +70,6 @@ export function HomePage({
   onSelectArticle,
 }: HomePageProps) {
   const featuredProjects = PORTFOLIO_PROJECTS.filter((p) => p.featuredOnHome).slice(0, 3);
-  const latestArticle = JOURNAL_ARTICLES[0];
 
   return (
     <>
@@ -253,7 +252,7 @@ export function HomePage({
                   Inside the <em className="italic text-[#C5AE89] font-normal">Creative Process</em>
                 </h2>
                 <p className="font-label text-[11px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
-                  Creative Journal · Latest Entry
+                  Creative Journal · Latest Builds, Newest First
                 </p>
               </div>
               <button
@@ -265,48 +264,40 @@ export function HomePage({
               </button>
             </div>
 
-            <div className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-              <button
-                type="button"
-                onClick={() => onSelectArticle(latestArticle)}
-                aria-label={`Read article: ${latestArticle.title}`}
-                className="sm:col-span-5 aspect-[16/10] sm:aspect-auto bg-[#101318] block w-full cursor-pointer"
-              >
-                {latestArticle.imageSrc && (
-                  <FramedImage src={latestArticle.imageSrc} alt={latestArticle.title} fit={latestArticle.imageFit} />
-                )}
-              </button>
-              <div className="sm:col-span-7 p-6 flex flex-col justify-between">
-                <div>
-                  <p className="font-label text-[11px] uppercase tracking-wider text-[#91A9C5]">
-                    Journal · {latestArticle.date} · {latestArticle.readTime}{latestArticle.isPlaceholder ? ' · Placeholder' : ''}
-                  </p>
-                  <h3 className="font-editorial text-lg text-[#F1EBDD] font-medium mt-2 leading-snug">
-                    <button
-                      type="button"
-                      onClick={() => onSelectArticle(latestArticle)}
-                      className="text-left hover:text-[#C5AE89] transition-colors"
-                    >
-                      {latestArticle.title}
-                    </button>
-                  </h3>
-                  <p className="text-xs text-[#91A9C5] mt-2 leading-relaxed">
-                    {latestArticle.deck}
-                  </p>
-                </div>
-                <div className="pt-4 mt-4 border-t border-[#222833] flex items-center justify-between">
+            <div className="space-y-4">
+              {JOURNAL_ARTICLES.map((article) => (
+                <article key={article.id} className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden grid grid-cols-1 sm:grid-cols-12">
                   <button
                     type="button"
-                    onClick={() => onSelectArticle(latestArticle)}
-                    className="text-xs font-medium text-[#C5AE89] hover:text-[#F1EBDD]"
+                    onClick={() => onSelectArticle(article)}
+                    aria-label={`Read article: ${article.title}`}
+                    className="sm:col-span-5 aspect-[16/10] sm:aspect-auto bg-[#101318] block w-full cursor-pointer"
                   >
-                    Read Article →
+                    {article.imageSrc && (
+                      <FramedImage src={article.imageSrc} alt={article.title} fit={article.imageFit} />
+                    )}
                   </button>
-                  <span className="font-label text-[11px] text-[#91A9C5]">
-                    {latestArticle.category}
-                  </span>
-                </div>
-              </div>
+                  <div className="sm:col-span-7 p-6 flex flex-col justify-between">
+                    <div>
+                      <p className="font-label text-[11px] uppercase tracking-wider text-[#91A9C5]">
+                        Journal · {article.date} · {article.readTime}{article.isPlaceholder ? ' · Placeholder' : ''}
+                      </p>
+                      <h3 className="font-editorial text-lg text-[#F1EBDD] font-medium mt-2 leading-snug">
+                        <button type="button" onClick={() => onSelectArticle(article)} className="text-left hover:text-[#C5AE89] transition-colors">
+                          {article.title}
+                        </button>
+                      </h3>
+                      <p className="text-sm text-[#91A9C5] mt-2 leading-relaxed">{article.deck}</p>
+                    </div>
+                    <div className="pt-4 mt-4 border-t border-[#222833] flex items-center justify-between">
+                      <button type="button" onClick={() => onSelectArticle(article)} className="text-xs font-medium text-[#C5AE89] hover:text-[#F1EBDD]">
+                        Read Article →
+                      </button>
+                      <span className="font-label text-[11px] text-[#91A9C5]">{article.category}</span>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
 

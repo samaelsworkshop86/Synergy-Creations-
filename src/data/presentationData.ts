@@ -245,13 +245,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Premium performance nutrition brand concept: a three-page website — Home, Formula, and Company — in near-black and electric blue, built around cinematic shaker photography and honest pending formulation data.',
     visualKind: 'website-ui',
     imageSrc: BRAND_ASSETS.kinetiqHero,
+    imageFit: 'contain',
     metaDetail: 'Brand Concept Website · React + TypeScript · Live on GitHub Pages',
     liveUrl: 'https://samaelsworkshop86.github.io/KINETIQ/',
     disciplineNote:
       'Aaron directing, Orin on architecture and QA, Johnny 5 building in Google AI Studio. Twenty brand images separated from cluster artwork and placed across all three pages; nutrition values stay clearly pending until formulation sign-off.',
     deliverables: ['Three-Page Website', 'Brand Image Library', 'Honest Pending-State Design'],
     gallery: [
-      { src: BRAND_ASSETS.kinetiqHero, caption: 'KINETIQ Hero Banner' },
+      { src: BRAND_ASSETS.kinetiqHero, caption: 'KINETIQ Hero Banner', fit: 'contain' },
       { src: BRAND_ASSETS.kinetiqFlavors, caption: 'Three Flavors' },
       { src: BRAND_ASSETS.kinetiqPoster, caption: 'Power Through' },
     ],
@@ -401,6 +402,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     deck: 'From cluster artwork to a live three-page website: separating twenty brand images, catching a competitor logo before it shipped, and keeping every nutrition number honest.',
     relatedProjectTitle: 'KINETIQ Performance Nutrition',
     imageSrc: BRAND_ASSETS.kinetiqHero,
+    imageFit: 'contain',
     liveUrl: 'https://samaelsworkshop86.github.io/KINETIQ/',
     visualVariant: 'photo',
     excerptParagraphs: [
