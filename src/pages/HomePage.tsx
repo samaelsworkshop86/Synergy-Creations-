@@ -252,7 +252,7 @@ export function HomePage({
                   Latest <em className="italic text-[#C5AE89] font-normal">Creations</em>
                 </h2>
                 <p className="font-label text-[11px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
-                  Creative Journal · Latest Builds, Newest First
+                  Creative Journal · Newest First
                 </p>
               </div>
               <button
