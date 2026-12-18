@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { FramedImage } from '../components/FramedImage';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import {
   JOURNAL_ARTICLES,
@@ -186,13 +187,7 @@ export function ProjectDetailPage({
             aria-label={`View larger image of ${project.title}`}
             className="block w-full mt-8 aspect-[16/10] bg-[#101318] rounded-xl overflow-hidden border border-[#222833] cursor-zoom-in"
           >
-            <img
-              src={project.imageSrc}
-              alt={project.title}
-              className="w-full h-full object-cover"
-              draggable={false}
-              referrerPolicy="no-referrer"
-            />
+            <FramedImage src={project.imageSrc} alt={project.title} fit={project.imageFit} eager />
           </button>
         )}
 
@@ -231,14 +226,7 @@ export function ProjectDetailPage({
                     aria-label={`View larger image: ${item.caption}`}
                     className="block w-full aspect-[4/3] bg-[#101318] rounded-lg overflow-hidden border border-[#222833] cursor-zoom-in"
                   >
-                    <img
-                      src={item.src}
-                      alt={item.caption}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      draggable={false}
-                      referrerPolicy="no-referrer"
-                    />
+                    <FramedImage src={item.src} alt={item.caption} fit={item.fit} />
                   </button>
                   <figcaption className="font-label text-[11px] text-[#91A9C5]">
                     {item.caption}
@@ -330,13 +318,7 @@ export function ArticleDetailPage({
             aria-label={`View larger image for ${article.title}`}
             className="block w-full mt-8 aspect-[16/9] bg-[#101318] rounded-xl overflow-hidden border border-[#222833] cursor-zoom-in"
           >
-            <img
-              src={article.imageSrc}
-              alt={article.title}
-              className="w-full h-full object-cover"
-              draggable={false}
-              referrerPolicy="no-referrer"
-            />
+            <FramedImage src={article.imageSrc} alt={article.title} fit={article.imageFit} eager />
           </button>
         )}
 

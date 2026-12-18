@@ -7,6 +7,7 @@ import {
   type MockupRouteId,
 } from '../data/presentationData';
 import { GoldDiamondKicker, GoldNetworkLines } from '../components/SiteLayout';
+import { FramedImage } from '../components/FramedImage';
 
 interface JournalPageProps {
   onNavigate: (page: MockupRouteId) => void;
@@ -16,14 +17,7 @@ interface JournalPageProps {
 function ArticleVisual({ article }: { article: JournalArticle }) {
   if (article.imageSrc) {
     return (
-      <img
-        src={article.imageSrc}
-        alt={article.title}
-        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-      />
+      <FramedImage src={article.imageSrc} alt={article.title} fit={article.imageFit} />
     );
   }
 

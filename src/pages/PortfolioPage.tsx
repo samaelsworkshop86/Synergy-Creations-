@@ -6,6 +6,7 @@ import {
   type PortfolioProject,
 } from '../data/presentationData';
 import { GoldDiamondKicker, GoldNetworkLines } from '../components/SiteLayout';
+import { FramedImage } from '../components/FramedImage';
 
 interface PortfolioPageProps {
   onSelectProject: (project: PortfolioProject) => void;
@@ -15,15 +16,7 @@ function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
   if (project.imageSrc) {
     return (
       <div className="aspect-[4/3] bg-[#101318] overflow-hidden border-b border-[#222833]">
-        <img
-          src={project.imageSrc}
-          alt={project.title}
-          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          referrerPolicy="no-referrer"
-        />
+        <FramedImage src={project.imageSrc} alt={project.title} fit={project.imageFit} />
       </div>
     );
   }
@@ -142,14 +135,7 @@ function ProjectVisualPreview({ project }: { project: PortfolioProject }) {
   return (
     <div className="aspect-[4/3] bg-[#101318] overflow-hidden relative border-b border-[#222833]">
       {project.imageSrc && (
-        <img
-          src={project.imageSrc}
-          alt={project.title}
-          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-        />
+        <FramedImage src={project.imageSrc} alt={project.title} fit={project.imageFit} />
       )}
       {project.visualKind === 'ai-topography' && (
         <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-[#101318]/90 border border-[#C5AE89]/25 px-2.5 py-1.5 rounded-sm">

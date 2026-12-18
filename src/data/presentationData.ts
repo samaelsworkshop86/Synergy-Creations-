@@ -160,9 +160,10 @@ export interface PortfolioProject {
   summary: string;
   visualKind: ProjectVisualKind;
   imageSrc?: string;
+  imageFit?: 'cover' | 'contain';
   featuredOnHome?: boolean;
   liveUrl?: string;
-  gallery?: { src: string; caption: string }[];
+  gallery?: { src: string; caption: string; fit?: 'cover' | 'contain' }[];
   metaDetail: string;
   disciplineNote: string;
   deliverables: string[];
@@ -287,16 +288,17 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Luxury wedding cake website concept: four pages — Home, About & Contact, a guided mock Order configurator, and a swipeable carousel Gallery of 36 designs — in warm ivory, champagne, and rose gold, opening with a cursive SVG name that draws itself in and fades to reveal the site.',
     visualKind: 'website-ui',
     imageSrc: BRAND_ASSETS.everAfterHero,
+    imageFit: 'contain',
     metaDetail: 'Wedding Cake Website Concept · React + TypeScript · Live on GitHub Pages',
     liveUrl: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/',
     disciplineNote:
       'Aaron directing, Orin on the master plan, Johnny 5 building in Google AI Studio from an approved homepage mockup. Thirty-six cake images were split from supplied collages, deduplicated, and shown whole and proportional in uniform frames — never cropped. Ordering is a clearly labeled demonstration with placeholder pricing and contact details; no real orders or payments.',
     deliverables: ['Four-Page Website', 'Carousel Gallery with Auto-Slide and Fade', 'Mock Order Configurator', 'Animated Cursive SVG Intro'],
     gallery: [
-      { src: BRAND_ASSETS.everAfterHero, caption: 'Ivory Rose Hero Cake' },
-      { src: BRAND_ASSETS.everAfterClassic, caption: 'Classic Romance Draped Cake' },
-      { src: BRAND_ASSETS.everAfterRustic, caption: 'Rustic Sunflower Cake' },
-      { src: BRAND_ASSETS.everAfterCastle, caption: 'Fairytale Castle Cake' },
+      { src: BRAND_ASSETS.everAfterHero, caption: 'Ivory Rose Hero Cake', fit: 'contain' },
+      { src: BRAND_ASSETS.everAfterClassic, caption: 'Classic Romance Draped Cake', fit: 'contain' },
+      { src: BRAND_ASSETS.everAfterRustic, caption: 'Rustic Sunflower Cake', fit: 'contain' },
+      { src: BRAND_ASSETS.everAfterCastle, caption: 'Fairytale Castle Cake', fit: 'contain' },
     ],
   },
   {
@@ -346,6 +348,7 @@ export interface JournalArticle {
   deck: string;
   relatedProjectTitle: string;
   imageSrc?: string;
+  imageFit?: 'cover' | 'contain';
   liveUrl?: string;
   visualVariant: 'photo' | 'geometric' | 'typography' | 'topography';
   excerptParagraphs: string[];
@@ -363,6 +366,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     deck: 'Thirty-six cake photographs split from collages, a cursive name that writes itself, and a carousel gallery modeled on La Liste: building a four-page luxury wedding cake site in Google AI Studio and publishing it on GitHub Pages.',
     relatedProjectTitle: 'Ever After Cake Atelier',
     imageSrc: BRAND_ASSETS.everAfterHero,
+    imageFit: 'contain',
     liveUrl: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/',
     visualVariant: 'photo',
     excerptParagraphs: [

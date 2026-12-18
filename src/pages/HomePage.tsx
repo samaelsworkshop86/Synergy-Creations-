@@ -8,6 +8,7 @@ import {
   type PortfolioProject,
 } from '../data/presentationData';
 import { GoldDiamondKicker, GoldNetworkLines } from '../components/SiteLayout';
+import { FramedImage } from '../components/FramedImage';
 
 interface HomePageProps {
   onNavigate: (page: MockupRouteId) => void;
@@ -176,15 +177,7 @@ export function HomePage({
                       className="block w-full aspect-[4/3] bg-[#101318] overflow-hidden border-b border-[#222833] cursor-pointer"
                     >
                       {project.imageSrc && (
-                        <img
-                          src={project.imageSrc}
-                          alt={project.title}
-                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                          loading="lazy"
-                          decoding="async"
-                          draggable={false}
-                          referrerPolicy="no-referrer"
-                        />
+                        <FramedImage src={project.imageSrc} alt={project.title} fit={project.imageFit} />
                       )}
                     </button>
                     <div className="p-4">
@@ -280,15 +273,7 @@ export function HomePage({
                 className="sm:col-span-5 aspect-[16/10] sm:aspect-auto bg-[#101318] block w-full cursor-pointer"
               >
                 {latestArticle.imageSrc && (
-                  <img
-                    src={latestArticle.imageSrc}
-                    alt={latestArticle.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    referrerPolicy="no-referrer"
-                  />
+                  <FramedImage src={latestArticle.imageSrc} alt={latestArticle.title} fit={latestArticle.imageFit} />
                 )}
               </button>
               <div className="sm:col-span-7 p-6 flex flex-col justify-between">
