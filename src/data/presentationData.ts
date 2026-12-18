@@ -184,7 +184,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     metaDetail: 'Browser Game · Zone 1 Live, Zone 2 In Development',
     liveUrl: 'https://patient-zero-biohazard.ai.studio/',
     disciplineNote:
-      'Built in Google AI Studio with a locked design spec: biomass economy, threat ladder, living-city traffic and pedestrians, and phone-first controls.',
+      'Two playable zones — the City and the Residential district — with a living population of 150, biomass to spend on mutations, and a threat ladder that answers your horde with police, SWAT, and military. Playable in the browser, phone-first.',
     deliverables: ['Zone 1: City (v1.0 Live)', 'Zone 2: Residential (In Progress)', 'Modular Engine Rebuild'],
     gallery: [
       { src: BRAND_ASSETS.patientZeroZone1, caption: 'Zone 1 — The City' },
@@ -203,12 +203,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     isPlaceholder: false,
     featuredOnHome: true,
     summary:
-      'The model collection behind Iron Tide: Autonomous Command, our 3D real-time strategy game in the Command & Conquer tradition. Seven approved base and unit models — Power Plant, Refinery, Guard, Miner, Rocket Guard, Vehicle Factory, and Barracks — orange armor over gunmetal with deep electric-blue accents, built model by model in Babylon.js.',
+      'Iron Tide: Autonomous Command is a 3D real-time strategy game in the Command & Conquer tradition. Its base and units — Power Plant, Refinery, Guard, Miner, Rocket Guard, Vehicle Factory, and Barracks — wear orange armor over gunmetal with deep electric-blue accents.',
     visualKind: 'model-3d',
     imageSrc: BRAND_ASSETS.ironTideBarracks,
-    metaDetail: '3D RTS Models · Babylon.js · Seven Approved Models',
+    metaDetail: '3D Real-Time Strategy · Seven Base & Unit Models',
     disciplineNote:
-      'Every model is built to one Babylon.js standard so the whole base works together in the final game, and each ships with its own interactive viewer — orbit, zoom, and animation controls. Production-gated animation: arms weld and vents smoke only while a vehicle is being built. Approved builds are archived in GitHub byte-for-byte.',
+      'Each model has its own interactive viewer — orbit, zoom, and watch it work. The Vehicle Factory only welds and smokes while a vehicle is being built, and the Power Plant feeds power to the whole base grid.',
     deliverables: ['Seven Approved 3D Models', 'Interactive Model Viewers', 'Production Animation System', 'GitHub Model Library'],
     gallery: [
       { src: BRAND_ASSETS.ironTidePowerPlant, caption: 'Power Plant' },
@@ -226,12 +226,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: 'Experimental',
     isPlaceholder: false,
     summary:
-      'Interactive 3D viewer for two orange 6-wheel mining rigs, built from reference artwork with rotating wheels and a spinning conical drill.',
+      'Two orange six-wheel mining rigs you can orbit and zoom in 3D, wheels turning and conical drill spinning.',
     visualKind: 'model-3d',
     imageSrc: BRAND_ASSETS.miningVehicles,
     metaDetail: 'Interactive 3D Viewer · Vehicle 07',
     disciplineNote:
-      'An experiment in turning flat reference visuals into explorable 3D machinery without redesigning the approved model.',
+      'Heavy machinery up close: armored cab, six driven wheels, and the spiral drill that chews through rock and ore.',
     deliverables: ['Orbit & Zoom Viewer', 'Animated Drill and Wheels', 'Mobile-First Framing'],
   },
   {
@@ -242,14 +242,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     isPlaceholder: false,
     featuredOnHome: true,
     summary:
-      'Premium performance nutrition brand concept: a three-page website — Home, Formula, and Company — in near-black and electric blue, built around cinematic shaker photography and honest pending formulation data.',
+      'KINETIQ is a performance nutrition brand for people who train, compete, and live active — energy, strength, and endurance in near-black and electric blue, around cinematic shaker photography.',
     visualKind: 'website-ui',
     imageSrc: BRAND_ASSETS.kinetiqHero,
     imageFit: 'contain',
-    metaDetail: 'Brand Concept Website · React + TypeScript · Live on GitHub Pages',
+    metaDetail: 'Performance Nutrition Brand · Home, Formula & Company',
     liveUrl: 'https://samaelsworkshop86.github.io/KINETIQ/',
     disciplineNote:
-      'Aaron directing, Orin on architecture and QA, Johnny 5 building in Google AI Studio. Twenty brand images separated from cluster artwork and placed across all three pages; nutrition values stay clearly pending until formulation sign-off.',
+      'Three pages — Home, Formula, and Company — present the brand, its flavors, and what goes into every serving. Formulation details are clearly marked pending until they are final; nothing is invented.',
     deliverables: ['Three-Page Website', 'Brand Image Library', 'Honest Pending-State Design'],
     gallery: [
       { src: BRAND_ASSETS.kinetiqHero, caption: 'KINETIQ Hero Banner', fit: 'contain' },
@@ -264,13 +264,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: 'Concept',
     isPlaceholder: false,
     summary:
-      'Premium landscaping website concept for a fictional outdoor living company: four pages — Home, Services, Our Work, and About & Contact — in deep forest green, warm ivory, and muted gold, built around terraced stone patios, fire pits, and editorial garden photography.',
+      'Evercrest Outdoor Living designs terraced stone patios, fire pits, pool decks, pergolas, and garden paths — outdoor rooms in deep forest green, warm ivory, and muted gold.',
     visualKind: 'website-ui',
     imageSrc: BRAND_ASSETS.evercrestHero,
-    metaDetail: 'Landscaping Website Concept · React + TypeScript · Live on GitHub Pages',
+    metaDetail: 'Landscaping & Outdoor Living · Services, Gallery & Estimates',
     liveUrl: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/',
     disciplineNote:
-      'Aaron directing, Johnny 5 building in Google AI Studio from an approved homepage mockup and his supplied photography. Interactive before-and-after sliders, a filterable 15-project gallery with lightbox, and an honest demonstration estimate form — Evercrest is a fictional showcase, so contact details and portfolio entries are labeled placeholders, never invented customers or jobs.',
+      'Four pages — Home, Services, Our Work, and About & Contact — with before-and-after sliders, a 15-project gallery, and a demonstration estimate form. Evercrest is a showcase company, so its contact details and portfolio entries are labeled placeholders.',
     deliverables: ['Four-Page Website', 'Before-and-After Sliders', 'Filterable Gallery with Lightbox', 'Demonstration Estimate Form'],
     gallery: [
       { src: BRAND_ASSETS.evercrestHero, caption: 'Terraced Stone Patio and Fire Pit' },
@@ -286,14 +286,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: 'Concept',
     isPlaceholder: false,
     summary:
-      'Luxury wedding cake website concept: four pages — Home, About & Contact, a guided mock Order configurator, and a swipeable carousel Gallery of 36 designs — in warm ivory, champagne, and rose gold, opening with a cursive SVG name that draws itself in and fades to reveal the site.',
+      'Ever After Cake Atelier is a luxury wedding cake studio in warm ivory, champagne, and rose gold — classic romance, rustic, floral, fairytale, and modern designs for the centerpiece of the day.',
     visualKind: 'website-ui',
     imageSrc: BRAND_ASSETS.everAfterHero,
     imageFit: 'contain',
-    metaDetail: 'Wedding Cake Website Concept · React + TypeScript · Live on GitHub Pages',
+    metaDetail: 'Luxury Wedding Cakes · 36 Designs & Cake Designer',
     liveUrl: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/',
     disciplineNote:
-      'Aaron directing, Orin on the master plan, Johnny 5 building in Google AI Studio from an approved homepage mockup. Thirty-six cake images were split from supplied collages, deduplicated, and shown whole and proportional in uniform frames — never cropped. Ordering is a clearly labeled demonstration with placeholder pricing and contact details; no real orders or payments.',
+      'Browse 36 designs in a swipeable carousel gallery, then design your own cake step by step — date, guests, tiers, flavors, theme, and decorations — with a live preview and demonstration pricing. Ordering is a demonstration; no real orders or payments.',
     deliverables: ['Four-Page Website', 'Carousel Gallery with Auto-Slide and Fade', 'Mock Order Configurator', 'Animated Cursive SVG Intro'],
     gallery: [
       { src: BRAND_ASSETS.everAfterHero, caption: 'Ivory Rose Hero Cake', fit: 'contain' },
@@ -309,12 +309,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: 'Concept',
     isPlaceholder: false,
     summary:
-      'Professional construction business website concept: editorial, photo-led pages with clear legible typography, service pages, and quote-ready contact flow.',
+      'Badger Construction is a professional construction company — homes, renovations, and commercial work presented with large photography and clear, readable pages.',
     visualKind: 'website-ui',
     imageSrc: BRAND_ASSETS.badgerConstruction,
     metaDetail: 'Business Website Concept · Editorial & Photo-Led',
     disciplineNote:
-      'Built to the studio professional website framework: three-second clarity, strong contrast, no small text, finished-product standard.',
+      'Service pages explain what the company builds, project photography shows the work, and a quote-ready contact flow makes starting a project simple.',
     deliverables: ['Homepage Design', 'Service Page Structure', 'Lead-Gen Contact Flow'],
   },
   {
@@ -324,19 +324,19 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: 'Concept',
     isPlaceholder: false,
     summary:
-      'Architecture studio website concept with an editorial, gallery-led layout — large photography, restrained typography, and a portfolio-first structure.',
+      'Harrington & Cole is an architecture studio — homes and buildings presented through large photography, restrained typography, and a portfolio-first layout.',
     visualKind: 'website-ui',
     imageSrc: BRAND_ASSETS.harringtonCole,
     metaDetail: 'Architecture Website Concept · Gallery-Led',
     disciplineNote:
-      'A study in letting the work carry the page: quiet chrome, generous whitespace, and type that stays readable at any age.',
+      'The buildings carry the page: quiet design, generous whitespace, and type that stays readable at any age.',
     deliverables: ['Homepage Design', 'Portfolio Gallery Structure', 'Editorial Typography System'],
   },
 ];
 
-export type JournalCategory = 'All' | 'Behind the Scenes';
+export type JournalCategory = 'All' | 'Websites';
 
-export const JOURNAL_CATEGORIES: JournalCategory[] = ['All', 'Behind the Scenes'];
+export const JOURNAL_CATEGORIES: JournalCategory[] = ['All', 'Websites'];
 
 export interface JournalArticle {
   id: string;
@@ -358,56 +358,56 @@ export interface JournalArticle {
 export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
     id: 'ever-after-cake-atelier-build',
-    title: 'Ever After Cake Atelier: A Wedding Cake Website from Mockup to Live Link',
-    category: 'Behind the Scenes',
+    title: 'Ever After Cake Atelier: Luxury Wedding Cakes, Designed Your Way',
+    category: 'Websites',
     isFeatured: true,
     isPlaceholder: false,
     date: 'December 2026',
     readTime: '4 min read',
-    deck: 'Thirty-six cake photographs split from collages, a cursive name that writes itself, and a carousel gallery modeled on La Liste: building a four-page luxury wedding cake site in Google AI Studio and publishing it on GitHub Pages.',
+    deck: 'A luxury wedding cake studio with 36 designs to browse — classic romance, rustic sunflower, floral elegance, fairytale castles — and a step-by-step designer to build your own cake.',
     relatedProjectTitle: 'Ever After Cake Atelier',
     imageSrc: BRAND_ASSETS.everAfterHero,
     imageFit: 'contain',
     liveUrl: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/',
     visualVariant: 'photo',
     excerptParagraphs: [
-      'Ever After started with Orin\'s master plan and an approved homepage mockup: split editorial hero, ivory and champagne, rose-gold accents. Aaron supplied eleven individual cake photographs and three collages; every collage panel was split individually, duplicates removed, leaving 36 unique designs — each one shown whole and proportional in a uniform frame, never cropped to fit.',
-      'The details were tuned by eye on a phone: a cursive SVG name that draws itself in over the intro overlay, then fades away to reveal the site; a gallery rebuilt as a swipeable carousel with the next cake peeking in, auto-sliding every four seconds as each card fades into the next. Ordering stays an honest demonstration — labeled pricing, placeholder contact details, and a confirmation that says plainly no order was placed.',
+      'Ever After Cake Atelier is about the cake as the centerpiece of the wedding day. The gallery holds 36 designs across classic, romantic floral, rustic, modern, luxury, and fairytale styles — every cake shown whole, from top tier to base, so couples can picture exactly what arrives at the reception.',
+      'Designing your cake is guided step by step: wedding date and guest count, size and tiers, flavor, filling and frosting, one of ten themes, and the decorative details — with a live preview and demonstration pricing as you go. It is a demonstration experience, so no real order, booking, or payment takes place.',
     ],
   },
   {
     id: 'evercrest-outdoor-living-build',
-    title: 'Evercrest Outdoor Living: A Landscaping Website from Mockup to Live Link',
-    category: 'Behind the Scenes',
+    title: 'Evercrest Outdoor Living: Patios, Fire Pits, and Garden Rooms',
+    category: 'Websites',
     isPlaceholder: false,
     date: 'December 2026',
     readTime: '4 min read',
-    deck: 'An approved homepage mockup, twenty-one supplied photographs, and two collages broken into tiles: building a four-page premium landscaping site in Google AI Studio, verifying every page live, then publishing it on GitHub Pages.',
+    deck: 'Terraced stone patios, fire pits, pool decks, and pergolas — Evercrest turns backyards into outdoor rooms built for evenings outside.',
     relatedProjectTitle: 'Evercrest Outdoor Living',
     imageSrc: BRAND_ASSETS.evercrestHero,
     liveUrl: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/',
     visualVariant: 'photo',
     excerptParagraphs: [
-      'Evercrest started the way our websites now start: an example homepage image first — terraced stone patio, fire pit, deep forest green and muted gold — approved before a line of code existed. Aaron supplied the gold-leaf logo and batches of landscaping photography, including two 4x4 collages that were separated into individual tiles so no collage ever shipped on the site.',
-      'The build went into Google AI Studio with the mockup attached as the design to follow. Every page was then checked live at phone width: navigation, six services, draggable before-and-after sliders, gallery filters, lightbox, and the estimate form. Two defects were caught and fixed — a duplicated service number and a lightbox close button that vanished on small screens. Evercrest is a fictional demonstration company, so the site says so plainly: placeholder contact details, demonstration portfolio entries, and a form that never claims a request was delivered.',
+      'Evercrest Outdoor Living is a landscaping company for people who live outside: terraced stone patios around a fire pit, pool decks made for long afternoons, pergolas and stone paths through planted gardens — deep forest green, warm ivory, and muted gold throughout.',
+      'Six services cover patios, fire features, pools, planting, and full outdoor living design, with before-and-after sliders and a 15-project gallery to explore. Evercrest is a showcase company, so contact details are placeholders and the estimate form is a demonstration.',
     ],
   },
   {
     id: 'kinetiq-brand-build',
-    title: 'KINETIQ: Building a Performance Nutrition Brand in a Day',
-    category: 'Behind the Scenes',
+    title: 'KINETIQ: Energy. Strength. Endurance.',
+    category: 'Websites',
     isPlaceholder: false,
     date: 'December 2026',
     readTime: '4 min read',
-    deck: 'From cluster artwork to a live three-page website: separating twenty brand images, catching a competitor logo before it shipped, and keeping every nutrition number honest.',
+    deck: 'A performance nutrition brand for training days and competition days — bold flavors, clean energy, and a formula presented honestly, number by number.',
     relatedProjectTitle: 'KINETIQ Performance Nutrition',
     imageSrc: BRAND_ASSETS.kinetiqHero,
     imageFit: 'contain',
     liveUrl: 'https://samaelsworkshop86.github.io/KINETIQ/',
     visualVariant: 'photo',
     excerptParagraphs: [
-      'KINETIQ started as a master build prompt and four reference images. One of them carried another company\'s branding on every tub — caught in review and excluded before it ever reached the site. The remaining shots set the identity: near-black, graphite, and electric blue around a black shaker in blue smoke.',
-      'Orin\'s cluster artwork arrived as two contact sheets. We separated all twenty panels into individual photos, sent both sets into the Studio build, then phone-checked every page: a cropped poster fixed, a broken nutrition table rebuilt clean, faces uncropped, small text raised. The formula itself is still pending, so the site says so — XX placeholders instead of invented numbers.',
+      'KINETIQ is performance nutrition with a single promise: energy, strength, and endurance. Near-black and electric blue, a black shaker in blue smoke, and flavors built for people who train hard and compete harder.',
+      'The Formula page lays out what goes into every serving, and the Company page tells the brand story. Where formulation numbers are not final yet, the site says so plainly instead of inventing them.',
     ],
   },
 ];

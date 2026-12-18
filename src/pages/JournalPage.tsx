@@ -87,12 +87,11 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
           <GoldDiamondKicker label="Creative Journal · Editorial Magazine" compact />
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <h1 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-medium text-[#F1EBDD] tracking-tight">
-              Process, Research &amp;{' '}
-              <em className="italic text-[#C5AE89] font-normal">Studio Notes</em>
+              Creations &amp;{' '}
+              <em className="italic text-[#C5AE89] font-normal">Websites</em>
             </h1>
             <p className="text-xs sm:text-sm text-[#91A9C5] max-w-sm leading-relaxed">
-              Real build stories from Synergy Creations: how projects were designed, verified,
-              and shipped.
+              The websites and creations themselves — what each one is, what it offers, and what you will find inside.
             </p>
           </div>
 

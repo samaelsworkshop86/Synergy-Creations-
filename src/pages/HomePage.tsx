@@ -249,7 +249,7 @@ export function HomePage({
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
                 <h2 className="font-editorial text-2xl sm:text-3xl text-[#F1EBDD] font-medium">
-                  Inside the <em className="italic text-[#C5AE89] font-normal">Creative Process</em>
+                  Latest <em className="italic text-[#C5AE89] font-normal">Creations</em>
                 </h2>
                 <p className="font-label text-[11px] tracking-[0.18em] uppercase text-[#91A9C5] mt-1.5">
                   Creative Journal · Latest Builds, Newest First

@@ -169,8 +169,7 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
               <em className="italic text-[#C5AE89] font-normal">Explorations</em>
             </h1>
             <p className="text-xs sm:text-sm text-[#91A9C5] max-w-md leading-relaxed">
-              Real creations across websites, games, and 3D modeling — built by Aaron, Orin, and
-              Johnny Five together. Tap any project to explore it.
+              Websites, games, and 3D creations — from wedding cakes and nutrition brands to zombie cities and strategy bases. Tap any project to explore it.
             </p>
           </div>
 
