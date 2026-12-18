@@ -27,6 +27,10 @@ export const BRAND_ASSETS = {
   evercrestHero: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/hero-terraced-patio-firepit_583df137.jpg',
   evercrestPool: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/pool-patio-outdoor-living_49c31964.jpg',
   evercrestPergola: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/pergola-fireplace_1d37abbe.jpg',
+  everAfterHero: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/01-hero-ivory-rose-baker-piping.jpg',
+  everAfterClassic: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/07-draped-ivory-blush-cake.jpg',
+  everAfterRustic: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/03-rustic-sunflower-naked-cake.jpg',
+  everAfterCastle: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/15-fairytale-castle-cake-night.jpg',
   evercrestStonePath: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/stone-path-luxury-home_514c7aaf.jpg',
 } as const;
 
@@ -274,6 +278,28 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
   },
   {
+    id: 'ever-after-cake-atelier',
+    title: 'Ever After Cake Atelier',
+    category: 'Websites',
+    status: 'Concept',
+    isPlaceholder: false,
+    summary:
+      'Luxury wedding cake website concept: four pages — Home, About & Contact, a guided mock Order configurator, and a swipeable carousel Gallery of 36 designs — in warm ivory, champagne, and rose gold, opening with a cursive SVG name that draws itself in and fades to reveal the site.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.everAfterHero,
+    metaDetail: 'Wedding Cake Website Concept · React + TypeScript · Live on GitHub Pages',
+    liveUrl: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/',
+    disciplineNote:
+      'Aaron directing, Orin on the master plan, Johnny 5 building in Google AI Studio from an approved homepage mockup. Thirty-six cake images were split from supplied collages, deduplicated, and shown whole and proportional in uniform frames — never cropped. Ordering is a clearly labeled demonstration with placeholder pricing and contact details; no real orders or payments.',
+    deliverables: ['Four-Page Website', 'Carousel Gallery with Auto-Slide and Fade', 'Mock Order Configurator', 'Animated Cursive SVG Intro'],
+    gallery: [
+      { src: BRAND_ASSETS.everAfterHero, caption: 'Ivory Rose Hero Cake' },
+      { src: BRAND_ASSETS.everAfterClassic, caption: 'Classic Romance Draped Cake' },
+      { src: BRAND_ASSETS.everAfterRustic, caption: 'Rustic Sunflower Cake' },
+      { src: BRAND_ASSETS.everAfterCastle, caption: 'Fairytale Castle Cake' },
+    ],
+  },
+  {
     id: 'badger-construction',
     title: 'Badger Construction',
     category: 'Websites',
@@ -327,6 +353,24 @@ export interface JournalArticle {
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
+    id: 'ever-after-cake-atelier-build',
+    title: 'Ever After Cake Atelier: A Wedding Cake Website from Mockup to Live Link',
+    category: 'Behind the Scenes',
+    isFeatured: true,
+    isPlaceholder: false,
+    date: 'December 2026',
+    readTime: '4 min read',
+    deck: 'Thirty-six cake photographs split from collages, a cursive name that writes itself, and a carousel gallery modeled on La Liste: building a four-page luxury wedding cake site in Google AI Studio and publishing it on GitHub Pages.',
+    relatedProjectTitle: 'Ever After Cake Atelier',
+    imageSrc: BRAND_ASSETS.everAfterHero,
+    liveUrl: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/',
+    visualVariant: 'photo',
+    excerptParagraphs: [
+      'Ever After started with Orin\'s master plan and an approved homepage mockup: split editorial hero, ivory and champagne, rose-gold accents. Aaron supplied eleven individual cake photographs and three collages; every collage panel was split individually, duplicates removed, leaving 36 unique designs — each one shown whole and proportional in a uniform frame, never cropped to fit.',
+      'The details were tuned by eye on a phone: a cursive SVG name that draws itself in over the intro overlay, then fades away to reveal the site; a gallery rebuilt as a swipeable carousel with the next cake peeking in, auto-sliding every four seconds as each card fades into the next. Ordering stays an honest demonstration — labeled pricing, placeholder contact details, and a confirmation that says plainly no order was placed.',
+    ],
+  },
+  {
     id: 'evercrest-outdoor-living-build',
     title: 'Evercrest Outdoor Living: A Landscaping Website from Mockup to Live Link',
     category: 'Behind the Scenes',
@@ -347,7 +391,6 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     id: 'kinetiq-brand-build',
     title: 'KINETIQ: Building a Performance Nutrition Brand in a Day',
     category: 'Behind the Scenes',
-    isFeatured: true,
     isPlaceholder: false,
     date: 'December 2026',
     readTime: '4 min read',
