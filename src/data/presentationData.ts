@@ -205,9 +205,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     isPlaceholder: false,
     featuredOnHome: true,
     summary:
-      'Iron Tide: Autonomous Command is a 3D real-time strategy game in the Command & Conquer tradition. Its base and units — Power Plant, Refinery, Guard, Miner, Rocket Guard, Vehicle Factory, and Barracks — wear orange armor over gunmetal with deep electric-blue accents.',
+      'A real-time strategy command game for mobile browsers — raise your base, harvest ore, produce armored units, and conquer the territory. Build. Command. Conquer.',
     visualKind: 'model-3d',
-    imageSrc: BRAND_ASSETS.ironTideBarracks,
+    imageSrc: BRAND_ASSETS.ironTidePoster,
+    imageFit: 'contain',
     metaDetail: '3D Real-Time Strategy · Seven Base & Unit Models',
     disciplineNote:
       'Each model has its own interactive viewer — orbit, zoom, and watch it work. The Vehicle Factory only welds and smokes while a vehicle is being built, and the Power Plant feeds power to the whole base grid.',
