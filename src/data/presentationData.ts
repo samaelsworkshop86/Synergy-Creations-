@@ -229,7 +229,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: 'In Development',
     isPlaceholder: false,
     summary:
-      'Steel Vendetta is a fast-paced 3D vehicular combat game: drive, fight, destroy. Armored cars battle through city, residential, industrial, and airport zones with machine guns, homing missiles, and napalm — built for the web and optimized for mobile.',
+      'A vehicular brawl in the browser — armored machines trading machine-gun fire, homing missiles, and napalm across city, residential, industrial, and airport arenas. Drive. Fight. Destroy.',
     visualKind: 'game-image',
     imageSrc: BRAND_ASSETS.steelVendettaPoster,
     imageFit: 'contain',

@@ -58,7 +58,7 @@ const BEYOND_PREVIEWS = [
     title: 'Steel Vendetta',
     imageSrc: BRAND_ASSETS.steelVendettaPoster,
     description:
-      'Fast-paced 3D vehicular combat — drive, fight, destroy. Machine guns, homing missiles, and napalm across city, residential, industrial, and airport zones.',
+      'A vehicular brawl in the browser — armored machines trading machine-gun fire, homing missiles, and napalm across city, residential, industrial, and airport arenas. Drive. Fight. Destroy.',
   },
   {
     projectId: 'iron-tide-model-collection',
@@ -66,7 +66,7 @@ const BEYOND_PREVIEWS = [
     title: 'Iron Tide',
     imageSrc: BRAND_ASSETS.ironTidePoster,
     description:
-      'Build. Command. Conquer. A mobile-friendly 3D real-time strategy game — build bases, manage resources, produce units, and conquer territories in your browser.',
+      'A real-time strategy command game for mobile browsers — raise your base, harvest ore, produce armored units, and conquer the territory. Build. Command. Conquer.',
   },
 ];
 
