@@ -51,16 +51,22 @@ const CAPABILITIES = [
   },
 ];
 
-const EXPERIMENT_PREVIEWS = [
+const BEYOND_PREVIEWS = [
   {
-    status: 'Experimental · Placeholder',
-    title: 'Kinetic Typography',
-    description: 'Real-time typographic rhythm reacting to ambient spatial audio input.',
+    projectId: 'steel-vendetta',
+    status: 'In Development · Coming Soon',
+    title: 'Steel Vendetta',
+    imageSrc: BRAND_ASSETS.steelVendettaPoster,
+    description:
+      'Fast-paced 3D vehicular combat — drive, fight, destroy. Machine guns, homing missiles, and napalm across city, residential, industrial, and airport zones.',
   },
   {
-    status: 'Concept · Placeholder',
-    title: 'Neural Sketch',
-    description: 'Human-directed iterative geometry exploration for rapid concept studies.',
+    projectId: 'iron-tide-model-collection',
+    status: 'In Development · Coming Soon',
+    title: 'Iron Tide',
+    imageSrc: BRAND_ASSETS.ironTidePoster,
+    description:
+      'Build. Command. Conquer. A mobile-friendly 3D real-time strategy game — build bases, manage resources, produce units, and conquer territories in your browser.',
   },
 ];
 
@@ -313,29 +319,55 @@ export function HomePage({
             </div>
 
             <div className="space-y-4">
-              {EXPERIMENT_PREVIEWS.map((exp) => (
-                <div
-                  key={exp.title}
-                  className="bg-[#171C24] border border-[#222833] rounded-sm p-5"
-                >
-                  <p className="font-label text-[11px] uppercase tracking-wider text-[#C5AE89]">
-                    {exp.status}
-                  </p>
-                  <h3 className="font-editorial text-lg text-[#F1EBDD] font-medium mt-1">
-                    {exp.title}
-                  </h3>
-                  <p className="text-xs text-[#91A9C5] mt-1.5 leading-relaxed">
-                    {exp.description}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('portfolio')}
-                    className="mt-3 text-xs font-medium text-[#C5AE89] hover:text-[#F1EBDD]"
+              {BEYOND_PREVIEWS.map((exp) => {
+                const project = PORTFOLIO_PROJECTS.find(
+                  (p) => p.id === exp.projectId,
+                );
+                return (
+                  <div
+                    key={exp.title}
+                    className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden"
                   >
-                    Explore Experiments →
-                  </button>
-                </div>
-              ))}
+                    <button
+                      type="button"
+                      onClick={() => project && onSelectProject(project)}
+                      aria-label={`View project: ${exp.title}`}
+                      className="block w-full cursor-pointer"
+                    >
+                      <FramedImage
+                        src={exp.imageSrc}
+                        alt={`${exp.title} — Coming Soon`}
+                        fit="contain"
+                        className="aspect-[16/9] w-full"
+                      />
+                    </button>
+                    <div className="p-5">
+                      <p className="font-label text-[11px] uppercase tracking-wider text-[#C5AE89]">
+                        {exp.status}
+                      </p>
+                      <h3 className="font-editorial text-lg text-[#F1EBDD] font-medium mt-1">
+                        <button
+                          type="button"
+                          onClick={() => project && onSelectProject(project)}
+                          className="text-left hover:text-[#C5AE89] transition-colors"
+                        >
+                          {exp.title}
+                        </button>
+                      </h3>
+                      <p className="text-xs text-[#91A9C5] mt-1.5 leading-relaxed">
+                        {exp.description}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => project && onSelectProject(project)}
+                        className="mt-3 text-xs font-medium text-[#C5AE89] hover:text-[#F1EBDD]"
+                      >
+                        View Project →
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

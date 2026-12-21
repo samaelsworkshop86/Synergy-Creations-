@@ -31,6 +31,8 @@ export const BRAND_ASSETS = {
   everAfterClassic: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/07-draped-ivory-blush-cake.jpg',
   everAfterRustic: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/03-rustic-sunflower-naked-cake.jpg',
   everAfterCastle: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/15-fairytale-castle-cake-night.jpg',
+  steelVendettaPoster: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-poster.jpg`,
+  ironTidePoster: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-poster.jpg`,
   evercrestStonePath: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/stone-path-luxury-home_514c7aaf.jpg',
 } as const;
 
@@ -211,12 +213,32 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Each model has its own interactive viewer — orbit, zoom, and watch it work. The Vehicle Factory only welds and smokes while a vehicle is being built, and the Power Plant feeds power to the whole base grid.',
     deliverables: ['Seven Approved 3D Models', 'Interactive Model Viewers', 'Production Animation System', 'GitHub Model Library'],
     gallery: [
+      { src: BRAND_ASSETS.ironTidePoster, caption: 'Iron Tide — Coming Soon' },
       { src: BRAND_ASSETS.ironTidePowerPlant, caption: 'Power Plant' },
       { src: BRAND_ASSETS.ironTideRefinery, caption: 'Refinery' },
       { src: BRAND_ASSETS.ironTideGuard, caption: 'Guard' },
       { src: BRAND_ASSETS.ironTideMiner, caption: 'Miner — Vehicle 07' },
       { src: BRAND_ASSETS.ironTideRocketGuard, caption: 'Rocket Guard' },
       { src: BRAND_ASSETS.ironTideFactory, caption: 'Vehicle Factory' },
+    ],
+  },
+  {
+    id: 'steel-vendetta',
+    title: 'Steel Vendetta',
+    category: 'Games',
+    status: 'In Development',
+    isPlaceholder: false,
+    summary:
+      'Steel Vendetta is a fast-paced 3D vehicular combat game: drive, fight, destroy. Armored cars battle through city, residential, industrial, and airport zones with machine guns, homing missiles, and napalm — built for the web and optimized for mobile.',
+    visualKind: 'game-image',
+    imageSrc: BRAND_ASSETS.steelVendettaPoster,
+    imageFit: 'contain',
+    metaDetail: '3D Vehicular Combat · Coming Soon',
+    disciplineNote:
+      'Two combat vehicles are signed off so far — a desert pickup and a red muscle car — each with machine guns, missiles, and a napalm launcher that arcs, splashes, and leaves burning ground. More vehicles and zones are on the way.',
+    deliverables: ['Two Signed-Off Combat Vehicles', 'Machine Guns, Missiles & Napalm', 'Mobile-First Browser Play'],
+    gallery: [
+      { src: BRAND_ASSETS.steelVendettaPoster, caption: 'Steel Vendetta — Coming Soon' },
     ],
   },
   {
