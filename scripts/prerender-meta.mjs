@@ -5,6 +5,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
+import { createServer } from 'vite';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -69,6 +72,13 @@ const escapeAttr = (text) =>
   String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const escapeXml = (text) =>
   String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const homeRoute = {
+  path: '',
+  kind: 'home',
+  title: 'Synergy Creations | Independent Creative Technology Studio',
+  description: 'Explore original websites, browser games, interactive 3D models, AI projects, and digital artwork from Synergy Creations. Ideas have no boundaries.',
+};
 
 const routes = [
   {
@@ -162,7 +172,18 @@ function buildPageSchema(route) {
   const graph = [organization, website];
   let page;
 
-  if (route.kind === 'project') {
+  if (route.kind === 'home') {
+    page = {
+      '@type': 'WebPage',
+      '@id': url + '#webpage',
+      name: route.title,
+      description,
+      url,
+      mainEntity: { '@id': ORG_ID },
+      isPartOf: { '@id': WEBSITE_ID },
+      inLanguage: 'en-US',
+    };
+  } else if (route.kind === 'project') {
     page = {
       '@type': 'CreativeWork',
       '@id': url + '#creative-work',
@@ -232,31 +253,53 @@ function setTag(html, pattern, replacement) {
   return html.replace(pattern, replacement);
 }
 
-for (const route of routes) {
-  const canonical = SITE + '/' + route.path;
-  const image = route.image ?? DEFAULT_IMAGE;
-  let html = shell;
+// Render every route to real HTML at build time. This avoids making search
+// engines wait for client-side React execution before seeing the page content.
+const viteServer = await createServer({
+  root,
+  configFile: join(root, 'vite.config.ts'),
+  server: { middlewareMode: true },
+  appType: 'custom',
+});
 
-  html = setTag(html, /<title>[^<]*<\/title>/, '<title>' + escapeAttr(route.title) + '</title>');
-  html = setTag(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, '$1' + escapeAttr(truncate(route.description)) + '$2');
-  html = setTag(html, /(<meta\s+property="og:title"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
-  html = setTag(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.description) + '$2');
-  html = setTag(html, /(<meta\s+property="og:url"\s+content=")[^"]*(")/, '$1' + canonical + '$2');
-  html = setTag(html, /(<meta\s+property="og:image"\s+content=")[^"]*(")/, '$1' + image + '$2');
-  html = setTag(html, /(<meta\s+property="og:type"\s+content=")[^"]*(")/, '$1' + (route.kind === 'article' ? 'article' : 'website') + '$2');
-  html = setTag(html, /(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
-  html = setTag(html, /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.description) + '$2');
-  html = setTag(html, /(<meta\s+name="twitter:image"\s+content=")[^"]*(")/, '$1' + image + '$2');
-  html = setTag(html, /(<link\s+rel="canonical"\s+href=")[^"]*(")/, '$1' + canonical + '$2');
-  html = setTag(
-    html,
-    /<script id="site-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/,
-    '<script id="site-structured-data" type="application/ld+json">' + buildPageSchema(route) + '</script>',
-  );
+try {
+  const { default: App } = await viteServer.ssrLoadModule('/src/App.tsx');
+  const allRoutes = [homeRoute, ...routes];
 
-  const output = join(dist, route.path, 'index.html');
-  mkdirSync(dirname(output), { recursive: true });
-  writeFileSync(output, html);
+  for (const route of allRoutes) {
+    const canonical = route.path ? SITE + '/' + route.path : SITE + '/';
+    const image = route.image ?? DEFAULT_IMAGE;
+    const description = truncate(route.description);
+    const initialPath = route.path ? '/' + route.path : '/';
+    const renderedPage = renderToString(createElement(App, { initialPath }));
+    let html = shell;
+
+    html = setTag(html, /<title>[^<]*<\\/title>/, '<title>' + escapeAttr(route.title) + '</title>');
+    html = setTag(html, /(<meta\\s+name="description"\\s+content=")[^"]*(")/, '$1' + escapeAttr(description) + '$2');
+    html = setTag(html, /(<meta\\s+property="og:title"\\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
+    html = setTag(html, /(<meta\\s+property="og:description"\\s+content=")[^"]*(")/, '$1' + escapeAttr(description) + '$2');
+    html = setTag(html, /(<meta\\s+property="og:url"\\s+content=")[^"]*(")/, '$1' + canonical + '$2');
+    html = setTag(html, /(<meta\\s+property="og:image"\\s+content=")[^"]*(")/, '$1' + image + '$2');
+    html = setTag(html, /(<meta\\s+property="og:type"\\s+content=")[^"]*(")/, '$1' + (route.kind === 'article' ? 'article' : 'website') + '$2');
+    html = setTag(html, /(<meta\\s+name="twitter:title"\\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
+    html = setTag(html, /(<meta\\s+name="twitter:description"\\s+content=")[^"]*(")/, '$1' + escapeAttr(description) + '$2');
+    html = setTag(html, /(<meta\\s+name="twitter:image"\\s+content=")[^"]*(")/, '$1' + image + '$2');
+    html = setTag(html, /(<link\\s+rel="canonical"\\s+href=")[^"]*(")/, '$1' + canonical + '$2');
+    html = setTag(
+      html,
+      /<script id="site-structured-data" type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/,
+      '<script id="site-structured-data" type="application/ld+json">' + buildPageSchema(route) + '</script>',
+    );
+
+    html = html.replace('<div id="root"></div>', '<div id="root">' + renderedPage + '</div>');
+    const output = route.path
+      ? join(dist, route.path, 'index.html')
+      : join(dist, 'index.html');
+    mkdirSync(dirname(output), { recursive: true });
+    writeFileSync(output, html);
+  }
+} finally {
+  await viteServer.close();
 }
 
 // Generate the sitemap from the exact same route registry used for prerendering.
