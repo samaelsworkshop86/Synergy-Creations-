@@ -56,8 +56,8 @@ type Route =
   | { kind: 'project'; project: PortfolioProject }
   | { kind: 'article'; article: JournalArticle };
 
-function getRouteFromLocation(): Route {
-  const fullPath = window.location.pathname.replace(/\/+$/, '') || '/';
+function getRouteFromPathname(pathname: string): Route {
+  const fullPath = pathname.replace(/\/+$/, '') || '/';
   const path = fullPath.startsWith(BASE_PATH)
     ? fullPath.slice(BASE_PATH.length) || '/'
     : fullPath;
