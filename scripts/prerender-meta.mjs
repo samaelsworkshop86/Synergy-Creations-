@@ -274,20 +274,20 @@ try {
     const renderedPage = renderToString(createElement(App, { initialPath }));
     let html = shell;
 
-    html = setTag(html, /<title>[^<]*<\\/title>/, '<title>' + escapeAttr(route.title) + '</title>');
-    html = setTag(html, /(<meta\\s+name="description"\\s+content=")[^"]*(")/, '$1' + escapeAttr(description) + '$2');
-    html = setTag(html, /(<meta\\s+property="og:title"\\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
-    html = setTag(html, /(<meta\\s+property="og:description"\\s+content=")[^"]*(")/, '$1' + escapeAttr(description) + '$2');
-    html = setTag(html, /(<meta\\s+property="og:url"\\s+content=")[^"]*(")/, '$1' + canonical + '$2');
-    html = setTag(html, /(<meta\\s+property="og:image"\\s+content=")[^"]*(")/, '$1' + image + '$2');
-    html = setTag(html, /(<meta\\s+property="og:type"\\s+content=")[^"]*(")/, '$1' + (route.kind === 'article' ? 'article' : 'website') + '$2');
-    html = setTag(html, /(<meta\\s+name="twitter:title"\\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
-    html = setTag(html, /(<meta\\s+name="twitter:description"\\s+content=")[^"]*(")/, '$1' + escapeAttr(description) + '$2');
-    html = setTag(html, /(<meta\\s+name="twitter:image"\\s+content=")[^"]*(")/, '$1' + image + '$2');
-    html = setTag(html, /(<link\\s+rel="canonical"\\s+href=")[^"]*(")/, '$1' + canonical + '$2');
+    html = setTag(html, /<title>[^<]*<\/title>/, '<title>' + escapeAttr(route.title) + '</title>');
+    html = setTag(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, '$1' + escapeAttr(description) + '$2');
+    html = setTag(html, /(<meta\s+property="og:title"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
+    html = setTag(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, '$1' + escapeAttr(description) + '$2');
+    html = setTag(html, /(<meta\s+property="og:url"\s+content=")[^"]*(")/, '$1' + canonical + '$2');
+    html = setTag(html, /(<meta\s+property="og:image"\s+content=")[^"]*(")/, '$1' + image + '$2');
+    html = setTag(html, /(<meta\s+property="og:type"\s+content=")[^"]*(")/, '$1' + (route.kind === 'article' ? 'article' : 'website') + '$2');
+    html = setTag(html, /(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
+    html = setTag(html, /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, '$1' + escapeAttr(description) + '$2');
+    html = setTag(html, /(<meta\s+name="twitter:image"\s+content=")[^"]*(")/, '$1' + image + '$2');
+    html = setTag(html, /(<link\s+rel="canonical"\s+href=")[^"]*(")/, '$1' + canonical + '$2');
     html = setTag(
       html,
-      /<script id="site-structured-data" type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/,
+      /<script id="site-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/,
       '<script id="site-structured-data" type="application/ld+json">' + buildPageSchema(route) + '</script>',
     );
 
