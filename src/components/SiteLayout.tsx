@@ -60,7 +60,7 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ activePage, onNavigate }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const siteHref = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}`;
+  const siteHref = (path: string) => import.meta.env.BASE_URL + path.replace(/^\/+/, '');
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, page: MockupRouteId) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -142,7 +142,7 @@ export function SiteHeader({ activePage, onNavigate }: SiteHeaderProps) {
             return (
               <a
                 key={item.id}
-                href={item.route}
+                href={siteHref(item.route)}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={(e) => handleLinkClick(e, item.id)}
                 className={`block px-3.5 py-3 rounded-sm text-sm font-medium transition-colors ${
@@ -167,7 +167,7 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ activePage, onNavigate }: SiteFooterProps) {
-  const siteHref = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}`;
+  const siteHref = (path: string) => import.meta.env.BASE_URL + path.replace(/^\/+/, '');
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, page: MockupRouteId) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -214,7 +214,7 @@ export function SiteFooter({ activePage, onNavigate }: SiteFooterProps) {
                 return (
                   <li key={item.id}>
                     <a
-                      href={item.route}
+                      href={siteHref(item.route)}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={(e) => handleLinkClick(e, item.id)}
                       className={`text-xs uppercase tracking-[0.12em] transition-colors ${
