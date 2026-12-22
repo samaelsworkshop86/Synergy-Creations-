@@ -210,27 +210,27 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
                 className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden flex flex-col justify-between group min-w-0"
               >
                 <div>
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
+                  <a
+                    href={import.meta.env.BASE_URL + 'portfolio/' + project.id}
+                    onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onSelectProject(project); }}
                     aria-label={`View project: ${project.title}`}
                     className="block w-full cursor-pointer text-left"
                   >
                     <ProjectVisualPreview project={project} />
-                  </button>
+                  </a>
                   <div className="p-5 sm:p-6">
                     <p className="font-label text-[11px] text-[#91A9C5] uppercase tracking-wider">
                       {project.category} · {project.status}
                       {project.isPlaceholder ? ' · Placeholder' : ''}
                     </p>
                     <h2 className="font-editorial text-xl text-[#F1EBDD] font-medium mt-1.5">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(project)}
+                      <a
+                        href={import.meta.env.BASE_URL + 'portfolio/' + project.id}
+                        onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onSelectProject(project); }}
                         className="text-left hover:text-[#C5AE89] transition-colors"
                       >
                         {project.title}
-                      </button>
+                      </a>
                     </h2>
                     <p className="text-xs sm:text-sm text-[#91A9C5] mt-2 leading-relaxed">
                       {project.summary}
@@ -241,13 +241,13 @@ export function PortfolioPage({ onSelectProject }: PortfolioPageProps) {
                   <span className="font-label text-[11px] text-[#91A9C5]">
                     {project.isPlaceholder ? 'Placeholder Concept' : project.metaDetail.split('·')[0].trim()}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
+                  <a
+                    href={import.meta.env.BASE_URL + 'portfolio/' + project.id}
+                    onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onSelectProject(project); }}
                     className="text-xs font-medium text-[#C5AE89] hover:text-[#F1EBDD] transition-colors"
                   >
                     View Project →
-                  </button>
+                  </a>
                 </div>
               </article>
             ))}
