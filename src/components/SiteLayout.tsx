@@ -60,8 +60,10 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ activePage, onNavigate }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const siteHref = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}`;
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, page: MockupRouteId) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     onNavigate(page);
     setMobileMenuOpen(false);
@@ -71,7 +73,7 @@ export function SiteHeader({ activePage, onNavigate }: SiteHeaderProps) {
     <header className="fixed top-0 left-0 right-0 z-40 w-full bg-[#101318]/92 backdrop-blur-md border-b border-[#C5AE89]/25">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-4">
         <a
-          href="/"
+          href={siteHref("/")}
           onClick={(e) => handleLinkClick(e, 'home')}
           className="flex items-center gap-3 shrink-0 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5AE89] rounded-sm"
         >
@@ -98,7 +100,7 @@ export function SiteHeader({ activePage, onNavigate }: SiteHeaderProps) {
             return (
               <a
                 key={item.id}
-                href={item.route}
+                href={siteHref(item.route)}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={(e) => handleLinkClick(e, item.id)}
                 className={`relative py-1.5 text-xs font-medium tracking-[0.14em] uppercase whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5AE89] rounded-sm ${
@@ -165,7 +167,9 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ activePage, onNavigate }: SiteFooterProps) {
+  const siteHref = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}`;
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, page: MockupRouteId) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     onNavigate(page);
   };
