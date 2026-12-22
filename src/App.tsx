@@ -80,11 +80,15 @@ function getRouteFromLocation(): Route {
   return { kind: 'page', page: page ?? 'home' };
 }
 
-export default function App() {
-  const [route, setRoute] = useState<Route>(() => getRouteFromLocation());
+export default function App({ initialPath }: { initialPath?: string } = {}) {
+  // initialPath enables deterministic static rendering during the production build.
+  // In the browser, the current URL remains the source of truth.
+  const [route, setRoute] = useState<Route>(() =>
+    getRouteFromPathname(initialPath ?? window.location.pathname),
+  );
 
   useEffect(() => {
-    const onPopState = () => setRoute(getRouteFromLocation());
+    const onPopState = () => setRoute(getRouteFromPathname(window.location.pathname));
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
