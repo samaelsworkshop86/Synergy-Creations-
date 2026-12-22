@@ -31,5 +31,7 @@ jobs:
           test -s dist/sitemap.xml
           test -s dist/robots.txt
           grep -q 'site-structured-data' dist/index.html
+          grep -q 'Ideas have no boundaries' dist/index.html
+          grep -q 'Patient Zero' dist/portfolio/patient-zero-biohazard/index.html
           grep -q 'CreativeWork' dist/portfolio/patient-zero-biohazard/index.html
           grep -q 'Article' dist/journal/ever-after-cake-atelier-build/index.html
