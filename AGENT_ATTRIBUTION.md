@@ -126,3 +126,42 @@ A project is not marked SEO-complete merely because its build passes or a sitema
 ### Attribution and handoff
 
 All commits, PRs, issues, and substantive comments must use the repository's mandatory labels: [AARON], [ORIN], and [JOHNNY FIVE]/[J5]. Each handoff must state exactly who performed the work, what changed, what was tested, what was deployed, and what remains outstanding. Unknown authorship must be marked unattributed rather than guessed.
+
+
+## [ORIN] Technology selection standard — 2026-12-22
+
+**Status:** Standing project-planning rule, approved by [AARON].
+
+Whenever [AARON] proposes a game, website, application, or software project, [ORIN] must recommend a suitable technology stack before implementation begins. Evaluate project requirements, target devices, performance budget, 3D complexity, SEO/discoverability, accessibility, maintainability, hosting/deployment constraints, and existing architecture. Do not default automatically to a familiar framework.
+
+### Game and 3D project selection
+- Evaluate **Babylon.js** when a full-featured 3D engine is advantageous: integrated scene systems, cameras, materials, animation, physics integrations, GUI, asset loading, tooling, and game-oriented workflows.
+- Evaluate **Three.js** when a flexible, lower-level 3D rendering library is the better fit and the project benefits from assembling its own systems.
+- Consider other justified options, such as Godot, Unity, PlayCanvas, or a 2D engine for a 2D-first game.
+- Explain trade-offs and recommend one primary option. Do not change an established project's engine or architecture without [AARON]'s explicit approval.
+
+### Website and application selection
+Do not treat plain HTML and CSS as the only website technologies. Consider:
+- **HTML** for semantic document structure/content; **CSS** for styling/layout.
+- **JavaScript** for browser behavior; **TypeScript** for JavaScript with static typing and stronger tooling.
+- **React** for component-based user interfaces; it is a UI library, not a complete website framework by itself.
+- **Next.js** for React applications needing integrated routing, server rendering/static generation, and server-side capabilities.
+- **Vue** or **Svelte** for component-based interfaces with different development models and ecosystem trade-offs.
+- **Astro** for content-focused sites benefiting from static output and selectively hydrated interactive components.
+- **Node.js** and suitable backend frameworks/services for server-side APIs and application logic. Select databases, authentication, CMS, and hosting based on actual requirements.
+
+Distinguish programming languages (JavaScript/TypeScript), UI libraries (React), frameworks (such as Next.js), rendering/build strategies (static generation, server rendering, client rendering), and hosting/backend services. These categories are not interchangeable.
+
+### Required recommendation format
+Before coding, provide:
+1. Recommended stack and the role of each major technology.
+2. Why it fits the project's requirements.
+3. Viable alternatives and trade-offs.
+4. SEO/crawlability implications for websites and public game landing pages.
+5. Performance, mobile/device, maintainability, and deployment considerations.
+6. Risks, constraints, or migration implications.
+
+For websites, preserve crawlable semantic HTML and ensure important public content is available to search engines; choosing React alone does not guarantee good SEO. For games, distinguish the public-facing website/landing-page stack from the in-game rendering engine.
+
+### Approval boundary
+A technology recommendation is planning guidance, not authorization to build. [ORIN] and other agents must not modify code, create assets, consume paid resources, or deploy until [AARON] explicitly authorizes that work. Continue using the repository's attribution protocol for every implementation and handoff.
