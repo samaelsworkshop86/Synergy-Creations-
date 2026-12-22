@@ -158,6 +158,7 @@ function buildBreadcrumbs(route) {
 function buildPageSchema(route) {
   const url = SITE + '/' + route.path;
   const image = route.image ?? DEFAULT_IMAGE;
+  const description = truncate(route.description);
   const graph = [organization, website];
   let page;
 
@@ -166,20 +167,19 @@ function buildPageSchema(route) {
       '@type': 'CreativeWork',
       '@id': url + '#creative-work',
       name: route.title.split(' | ')[0],
-      description: route.description,
+      description,
       url,
       image,
       genre: route.category,
       creator: { '@id': ORG_ID },
       isPartOf: { '@id': WEBSITE_ID },
-      ...(route.liveUrl ? { sameAs: route.liveUrl } : {}),
     };
   } else if (route.kind === 'article') {
     page = {
       '@type': 'Article',
       '@id': url + '#article',
       headline: route.title.split(' | ')[0],
-      description: route.description,
+      description,
       url,
       image,
       publisher: { '@id': ORG_ID },
@@ -198,7 +198,7 @@ function buildPageSchema(route) {
       '@type': 'CollectionPage',
       '@id': url + '#webpage',
       name: route.title,
-      description: route.description,
+      description,
       url,
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: {
@@ -213,7 +213,7 @@ function buildPageSchema(route) {
       '@type': 'AboutPage',
       '@id': url + '#webpage',
       name: route.title,
-      description: route.description,
+      description,
       url,
       mainEntity: { '@id': ORG_ID },
       isPartOf: { '@id': WEBSITE_ID },
@@ -238,7 +238,7 @@ for (const route of routes) {
   let html = shell;
 
   html = setTag(html, /<title>[^<]*<\/title>/, '<title>' + escapeAttr(route.title) + '</title>');
-  html = setTag(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.description) + '$2');
+  html = setTag(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, '$1' + escapeAttr(truncate(route.description)) + '$2');
   html = setTag(html, /(<meta\s+property="og:title"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
   html = setTag(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.description) + '$2');
   html = setTag(html, /(<meta\s+property="og:url"\s+content=")[^"]*(")/, '$1' + canonical + '$2');
