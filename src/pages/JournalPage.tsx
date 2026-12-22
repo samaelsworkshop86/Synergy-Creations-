@@ -127,14 +127,14 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
         <section className="py-10 lg:py-14 border-b border-[#222833]">
           <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
             <article className="grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#171C24] border border-[#C5AE89]/25 rounded-sm overflow-hidden">
-              <button
-                type="button"
-                onClick={() => onSelectArticle(featuredArticle)}
+              <a
+                href={import.meta.env.BASE_URL + 'journal/' + featuredArticle.id}
+                onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onSelectArticle(featuredArticle); }}
                 aria-label={`Read article: ${featuredArticle.title}`}
                 className="lg:col-span-7 aspect-[16/10] bg-[#101318] overflow-hidden block w-full cursor-pointer group"
               >
                 <ArticleVisual article={featuredArticle} />
-              </button>
+              </a>
               <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
                   <GoldDiamondKicker
@@ -163,13 +163,13 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
                         {featuredArticle.relatedProjectTitle}
                       </span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => onSelectArticle(featuredArticle)}
+                    <a
+                      href={import.meta.env.BASE_URL + 'journal/' + featuredArticle.id}
+                      onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onSelectArticle(featuredArticle); }}
                       className="text-xs font-medium text-[#C5AE89] hover:text-[#F1EBDD] shrink-0"
                     >
                       Read Article →
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -188,14 +188,14 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
                 className="bg-[#171C24] border border-[#222833] rounded-sm overflow-hidden flex flex-col justify-between group min-w-0"
               >
                 <div>
-                  <button
-                    type="button"
-                    onClick={() => onSelectArticle(article)}
+                  <a
+                    href={import.meta.env.BASE_URL + 'journal/' + article.id}
+                    onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onSelectArticle(article); }}
                     aria-label={`Read article: ${article.title}`}
                     className="block w-full aspect-[16/9] bg-[#101318] overflow-hidden border-b border-[#222833] cursor-pointer"
                   >
                     <ArticleVisual article={article} />
-                  </button>
+                  </a>
                   <div className="p-6">
                     <p className="font-label text-[11px] text-[#91A9C5] uppercase tracking-wider">
                       {article.category} · {article.date} · {article.readTime}{article.isPlaceholder ? ' · Placeholder Article' : ''}
@@ -217,13 +217,13 @@ export function JournalPage({ onNavigate, onSelectArticle }: JournalPageProps) {
                     Related:{' '}
                     <span className="text-[#F1EBDD]">{article.relatedProjectTitle}</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => onSelectArticle(article)}
+                  <a
+                    href={import.meta.env.BASE_URL + 'journal/' + article.id}
+                    onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onSelectArticle(article); }}
                     className="text-xs font-medium text-[#C5AE89] hover:text-[#F1EBDD] shrink-0"
                   >
                     Read →
-                  </button>
+                  </a>
                 </div>
               </article>
             ))}
