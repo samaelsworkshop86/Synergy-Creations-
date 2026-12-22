@@ -180,7 +180,7 @@ export function SiteFooter({ activePage, onNavigate }: SiteFooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-5 space-y-3 min-w-0">
             <a
-              href="/"
+              href={siteHref("/")}
               onClick={(e) => handleLinkClick(e, 'home')}
               className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5AE89] rounded-sm"
             >
