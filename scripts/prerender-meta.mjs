@@ -1,6 +1,6 @@
 // Build route-specific search metadata, structured data, and sitemap entries.
-// Route data is read from the canonical TypeScript content registry so the
-// SEO output stays synchronized with the content rendered by the application.
+// Route data is read from the canonical TypeScript content registry so SEO
+// output stays synchronized with the content rendered by the application.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -9,35 +9,37 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const SITE = 'https://samaelsworkshop86.github.io/Synergy-Creations-';
-const ORG_ID = `${SITE}/#organization`;
-const WEBSITE_ID = `${SITE}/#website`;
-const DEFAULT_IMAGE = `${SITE}/assets/aistudio/hero-artwork_d64c88b4.jpg`;
-const LOGO = `${SITE}/assets/aistudio/synergy-logo-symbol_3fa929fe.png`;
+const ORG_ID = SITE + '/#organization';
+const WEBSITE_ID = SITE + '/#website';
+const DEFAULT_IMAGE = SITE + '/assets/aistudio/hero-artwork_d64c88b4.jpg';
+const LOGO = SITE + '/assets/aistudio/synergy-logo-symbol_3fa929fe.png';
 
 const data = readFileSync(join(root, 'src/data/presentationData.ts'), 'utf8');
 
-// BRAND_ASSETS key -> absolute image URL (external URLs pass through).
+// Resolve both local BRAND_ASSETS entries and explicitly external image URLs.
 const assets = {};
-for (const match of data.matchAll(/(\\w+):\\s*(?:\`\\$\\{import\\.meta\\.env\\.BASE_URL\\}([^\`]+)\`|'([^']+)')/g)) {
-  assets[match[1]] = match[2] ? `${SITE}/${match[2]}` : match[3];
+for (const match of data.matchAll(/(\w+):\s*\x60\$\{import\.meta\.env\.BASE_URL\}([^\x60]+)\x60/g)) {
+  assets[match[1]] = SITE + '/' + match[2];
+}
+for (const match of data.matchAll(/(\w+):\s*'([^']+)'/g)) {
+  if (!assets[match[1]] && /^https?:\/\//.test(match[2])) assets[match[1]] = match[2];
 }
 
 function field(block, name) {
-  const match = block.match(new RegExp(`${name}:\\\\s*'((?:[^'\\\\\\\\]|\\\\\\\\.)*)'`));
-  return match ? match[1].replace(/\\\\'/g, "'") : undefined;
+  const match = block.match(new RegExp(name + ":\\s*'([^']*)'"));
+  return match ? match[1] : undefined;
 }
 
 function entries(sectionStart, sectionEnd) {
   const start = data.indexOf(sectionStart);
   const end = sectionEnd ? data.indexOf(sectionEnd, start) : data.length;
-  if (start === -1 || end === -1) throw new Error(`section not found: ${sectionStart}`);
+  if (start === -1 || end === -1) throw new Error('Content section not found: ' + sectionStart);
 
-  return data
-    .slice(start, end)
-    .split(/\\n  \\{\\n/)
+  return data.slice(start, end)
+    .split(/\n  \{\n/)
     .slice(1)
     .map((block) => {
-      const imageKey = block.match(/imageSrc:\\s*BRAND_ASSETS\\.(\\w+)/)?.[1];
+      const imageKey = block.match(/imageSrc:\s*BRAND_ASSETS\.(\w+)/)?.[1];
       return {
         id: field(block, 'id'),
         title: field(block, 'title'),
@@ -45,8 +47,7 @@ function entries(sectionStart, sectionEnd) {
         deck: field(block, 'deck'),
         category: field(block, 'category'),
         liveUrl: field(block, 'liveUrl'),
-        date: field(block, 'date'),
-        isPlaceholder: /isPlaceholder:\\s*true/.test(block),
+        isPlaceholder: /isPlaceholder:\s*true/.test(block),
         image: imageKey ? assets[imageKey] : undefined,
       };
     })
@@ -57,12 +58,12 @@ const projects = entries('export const PORTFOLIO_PROJECTS', 'export type Journal
 const articles = entries('export const JOURNAL_ARTICLES', 'export const ABOUT_SECTIONS');
 
 if (projects.length === 0 || articles.length === 0) {
-  throw new Error(`parsed ${projects.length} projects and ${articles.length} articles; refusing to generate incomplete SEO output`);
+  throw new Error('Parsed ' + projects.length + ' projects and ' + articles.length + ' articles; refusing incomplete SEO output.');
 }
 
 const truncate = (text) => {
-  const value = String(text ?? '').replace(/\\s+/g, ' ').trim();
-  return value.length <= 160 ? value : `${value.slice(0, 157).trimEnd()}…`;
+  const value = String(text ?? '').replace(/\s+/g, ' ').trim();
+  return value.length <= 160 ? value : value.slice(0, 157).trimEnd() + '…';
 };
 const escapeAttr = (text) =>
   String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -91,15 +92,15 @@ const routes = [
   ...projects.map((project) => ({
     ...project,
     kind: 'project',
-    path: `portfolio/${project.id}`,
-    title: `${project.title} | Project by Synergy Creations`,
+    path: 'portfolio/' + project.id,
+    title: project.title + ' | Project by Synergy Creations',
     description: truncate(project.summary ?? project.title),
   })),
   ...articles.map((article) => ({
     ...article,
     kind: 'article',
-    path: `journal/${article.id}`,
-    title: `${article.title} | Synergy Creations Journal`,
+    path: 'journal/' + article.id,
+    title: article.title + ' | Synergy Creations Journal',
     description: truncate(article.deck ?? article.title),
   })),
 ];
@@ -108,7 +109,7 @@ const organization = {
   '@type': 'Organization',
   '@id': ORG_ID,
   name: 'Synergy Creations',
-  url: `${SITE}/`,
+  url: SITE + '/',
   description: 'An independent creative technology studio exploring visual craft, interactive engineering, spatial design, and imaginative digital systems.',
   logo: LOGO,
   knowsAbout: [
@@ -124,7 +125,7 @@ const organization = {
 const website = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
-  url: `${SITE}/`,
+  url: SITE + '/',
   name: 'Synergy Creations',
   description: 'An independent creative technology studio. Ideas have no boundaries.',
   publisher: { '@id': ORG_ID },
@@ -132,16 +133,16 @@ const website = {
 };
 
 function buildBreadcrumbs(route) {
-  const items = [{ name: 'Home', item: `${SITE}/` }];
+  const items = [{ name: 'Home', item: SITE + '/' }];
   if (route.path.startsWith('portfolio')) {
-    items.push({ name: 'Portfolio', item: `${SITE}/portfolio` });
+    items.push({ name: 'Portfolio', item: SITE + '/portfolio' });
   } else if (route.path.startsWith('journal')) {
-    items.push({ name: 'Creative Journal', item: `${SITE}/journal` });
+    items.push({ name: 'Creative Journal', item: SITE + '/journal' });
   }
   if (route.kind === 'project' || route.kind === 'article') {
-    items.push({ name: route.title.split(' | ')[0], item: `${SITE}/${route.path}` });
+    items.push({ name: route.title.split(' | ')[0], item: SITE + '/' + route.path });
   } else if (route.kind === 'about') {
-    items.push({ name: 'About', item: `${SITE}/about` });
+    items.push({ name: 'About', item: SITE + '/about' });
   }
   return {
     '@type': 'BreadcrumbList',
@@ -155,18 +156,15 @@ function buildBreadcrumbs(route) {
 }
 
 function buildPageSchema(route) {
-  const url = `${SITE}/${route.path}`;
+  const url = SITE + '/' + route.path;
   const image = route.image ?? DEFAULT_IMAGE;
-  const base = {
-    '@context': 'https://schema.org',
-    '@graph': [organization, website],
-  };
-
+  const graph = [organization, website];
   let page;
+
   if (route.kind === 'project') {
     page = {
       '@type': 'CreativeWork',
-      '@id': `${url}#creative-work`,
+      '@id': url + '#creative-work',
       name: route.title.split(' | ')[0],
       description: route.description,
       url,
@@ -179,7 +177,7 @@ function buildPageSchema(route) {
   } else if (route.kind === 'article') {
     page = {
       '@type': 'Article',
-      '@id': `${url}#article`,
+      '@id': url + '#article',
       headline: route.title.split(' | ')[0],
       description: route.description,
       url,
@@ -194,11 +192,11 @@ function buildPageSchema(route) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.title,
-      url: `${SITE}/${route.kind === 'collection' ? 'portfolio' : 'journal'}/${item.id}`,
+      url: SITE + '/' + (route.kind === 'collection' ? 'portfolio' : 'journal') + '/' + item.id,
     }));
     page = {
       '@type': 'CollectionPage',
-      '@id': `${url}#webpage`,
+      '@id': url + '#webpage',
       name: route.title,
       description: route.description,
       url,
@@ -213,7 +211,7 @@ function buildPageSchema(route) {
   } else {
     page = {
       '@type': 'AboutPage',
-      '@id': `${url}#webpage`,
+      '@id': url + '#webpage',
       name: route.title,
       description: route.description,
       url,
@@ -223,37 +221,37 @@ function buildPageSchema(route) {
     };
   }
 
-  base['@graph'].push(page, buildBreadcrumbs(route));
-  return JSON.stringify(base).replace(/</g, '\\u003c');
+  graph.push(page, buildBreadcrumbs(route));
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
 const shell = readFileSync(join(dist, 'index.html'), 'utf8');
 
 function setTag(html, pattern, replacement) {
-  if (!pattern.test(html)) throw new Error(`required SEO tag missing from dist/index.html: ${pattern}`);
+  if (!pattern.test(html)) throw new Error('Required SEO tag missing from built index.html: ' + pattern);
   return html.replace(pattern, replacement);
 }
 
 for (const route of routes) {
-  const canonical = `${SITE}/${route.path}`;
+  const canonical = SITE + '/' + route.path;
   const image = route.image ?? DEFAULT_IMAGE;
   let html = shell;
 
-  html = setTag(html, /<title>[^<]*<\\/title>/, `<title>${escapeAttr(route.title)}</title>`);
-  html = setTag(html, /(<meta\\s+name="description"\\s+content=")[^"]*(")/, `$1${escapeAttr(route.description)}$2`);
-  html = setTag(html, /(<meta\\s+property="og:title"\\s+content=")[^"]*(")/, `$1${escapeAttr(route.title)}$2`);
-  html = setTag(html, /(<meta\\s+property="og:description"\\s+content=")[^"]*(")/, `$1${escapeAttr(route.description)}$2`);
-  html = setTag(html, /(<meta\\s+property="og:url"\\s+content=")[^"]*(")/, `$1${canonical}$2`);
-  html = setTag(html, /(<meta\\s+property="og:image"\\s+content=")[^"]*(")/, `$1${image}$2`);
-  html = setTag(html, /(<meta\\s+property="og:type"\\s+content=")[^"]*(")/, `$1${route.kind === 'article' ? 'article' : 'website'}$2`);
-  html = setTag(html, /(<meta\\s+name="twitter:title"\\s+content=")[^"]*(")/, `$1${escapeAttr(route.title)}$2`);
-  html = setTag(html, /(<meta\\s+name="twitter:description"\\s+content=")[^"]*(")/, `$1${escapeAttr(route.description)}$2`);
-  html = setTag(html, /(<meta\\s+name="twitter:image"\\s+content=")[^"]*(")/, `$1${image}$2`);
-  html = setTag(html, /(<link\\s+rel="canonical"\\s+href=")[^"]*(")/, `$1${canonical}$2`);
+  html = setTag(html, /<title>[^<]*<\/title>/, '<title>' + escapeAttr(route.title) + '</title>');
+  html = setTag(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.description) + '$2');
+  html = setTag(html, /(<meta\s+property="og:title"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
+  html = setTag(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.description) + '$2');
+  html = setTag(html, /(<meta\s+property="og:url"\s+content=")[^"]*(")/, '$1' + canonical + '$2');
+  html = setTag(html, /(<meta\s+property="og:image"\s+content=")[^"]*(")/, '$1' + image + '$2');
+  html = setTag(html, /(<meta\s+property="og:type"\s+content=")[^"]*(")/, '$1' + (route.kind === 'article' ? 'article' : 'website') + '$2');
+  html = setTag(html, /(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.title) + '$2');
+  html = setTag(html, /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, '$1' + escapeAttr(route.description) + '$2');
+  html = setTag(html, /(<meta\s+name="twitter:image"\s+content=")[^"]*(")/, '$1' + image + '$2');
+  html = setTag(html, /(<link\s+rel="canonical"\s+href=")[^"]*(")/, '$1' + canonical + '$2');
   html = setTag(
     html,
-    /<script id="site-structured-data" type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/,
-    `<script id="site-structured-data" type="application/ld+json">${buildPageSchema(route)}</script>`,
+    /<script id="site-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/,
+    '<script id="site-structured-data" type="application/ld+json">' + buildPageSchema(route) + '</script>',
   );
 
   const output = join(dist, route.path, 'index.html');
@@ -261,18 +259,18 @@ for (const route of routes) {
   writeFileSync(output, html);
 }
 
-// Generate the sitemap from the same route registry used for prerendering.
-// No fabricated lastmod values or unsupported priority/changefreq hints.
-const sitemapUrls = [`${SITE}/`, ...routes.map((route) => `${SITE}/${route.path}`)];
+// Generate the sitemap from the exact same route registry used for prerendering.
+// Do not fabricate lastmod values or add unsupported priority/changefreq hints.
+const sitemapUrls = [SITE + '/', ...routes.map((route) => SITE + '/' + route.path)];
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...sitemapUrls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`),
+  ...sitemapUrls.map((url) => '  <url><loc>' + escapeXml(url) + '</loc></url>'),
   '</urlset>',
   '',
-].join('\\n');
+].join('\n');
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 
 console.log(
-  `SEO build: prerendered ${routes.length} routes, generated ${sitemapUrls.length} sitemap URLs, and added route-specific JSON-LD.`,
+  'SEO build: prerendered ' + routes.length + ' routes, generated ' + sitemapUrls.length + ' sitemap URLs, and added route-specific JSON-LD.',
 );
