@@ -74,3 +74,55 @@ Use this structure in future PRs and work-log entries:
 ```
 
 This file is the persistent attribution reference for human and agent handoffs. Update it when meaningful work is completed; do not silently overwrite or erase prior attribution.
+
+
+## Portfolio-wide SEO rollout plan — 2026-12-22
+
+**Attribution:** [ORIN] — planning, architecture guidance, and repository documentation.  
+**Owner / sequencing approval:** [AARON].  
+**Implementation agent:** [JOHNNY FIVE] / [J5] only when assigned and explicitly identified.  
+**Status:** Planned; not yet implemented across the portfolio.
+
+### Objective
+
+Make every eligible public-facing Synergy Creations project discoverable through Google and other search engines. Each project must be evaluated individually; do not assume one shared sitemap, domain, or SEO configuration works for every repository or hosting arrangement.
+
+### Required per-project SEO baseline
+
+1. **Public landing page:** Provide a stable, publicly accessible URL with useful, original, visible HTML content describing the project. A playable game canvas alone is not sufficient.
+2. **Rendering strategy:** Prefer semantic HTML and static generation/prerendering for public-facing content. JavaScript/TypeScript remains appropriate for interactive applications and game engines. Ensure essential text, headings, links, and metadata are present in the delivered HTML without depending entirely on client-side rendering.
+3. **Metadata:** Unique, accurate title and meta description for the homepage and each meaningful public route; correct canonical URL; appropriate Open Graph/social metadata.
+4. **Crawlable architecture:** Use descriptive URLs, real anchor elements with valid `href` values, logical heading structure, accessible navigation, and relevant internal links. Avoid orphan pages and JavaScript-only navigation.
+5. **Structured data:** Add only schema types that accurately describe visible page content and comply with search-engine guidelines. Validate JSON-LD; do not add fabricated ratings, reviews, dates, or claims.
+6. **Images and media:** Descriptive filenames where practical, useful alt text, optimized dimensions/formats, and relevant captions/context.
+7. **Technical accessibility:** Check HTTP status, redirects, canonical consistency, mobile usability, page performance/Core Web Vitals, and ensure important resources are not blocked.
+8. **Robots and sitemap:** Create a project-specific `robots.txt` and XML sitemap listing only canonical, indexable, successful URLs. Include accurate absolute URLs and last-modified dates only when reliable. Exclude duplicates, redirects, errors, private routes, and noindex pages. Confirm the sitemap is reachable and valid.
+9. **Quality gates:** Add automated checks for sitemap generation/validity, robots directives, canonical URLs, metadata presence, broken internal links, and prerendered content where technically feasible.
+10. **Search Console:** After the project is publicly deployed, verify the correct property (including URL-prefix/subdirectory where applicable), submit that project's sitemap, inspect priority URLs, request indexing when appropriate, and monitor indexing reports and enhancements.
+
+### Per-project rollout sequence
+
+- Inventory all public projects, repositories, production URLs, hosting providers, frameworks, and whether each project is intended to be public/indexable.
+- Audit each project before changing it. Record its current SEO state, architecture, blockers, and recommended implementation.
+- Implement and test one project at a time. Preserve its existing framework and gameplay functionality; do not rewrite a project from JavaScript/TypeScript to static HTML solely for SEO.
+- Deploy only with [AARON]'s approval where required by the project's controls.
+- Verify live page source/rendered content, sitemap URL and XML validity, robots behavior, canonical targets, and representative routes.
+- Configure Google Search Console separately for each applicable site/property and submit its sitemap. Record verification and processing status without claiming indexing until Search Console confirms it.
+- Maintain a per-project status table with owner, implementation commit/PR, deployment, validation evidence, Search Console status, and unresolved work.
+
+### Separation from game development
+
+The planned Patient Zero Zone 3 work is a separate game-development task. Do not let this portfolio SEO roadmap silently expand the Zone 3 scope or alter Patient Zero gameplay. After the game work and code review, audit Patient Zero's public landing page and discoverability as a separate, explicitly tracked task.
+
+### Completion criteria
+
+A project is not marked SEO-complete merely because its build passes or a sitemap file exists. Completion requires:
+- Relevant public pages deliver useful crawlable content.
+- Technical checks pass.
+- Live canonical URLs and sitemap are independently verified.
+- Search Console accepts/processes the sitemap where configured.
+- Indexing status is reported accurately; Google ranking outcomes are monitored, never guaranteed.
+
+### Attribution and handoff
+
+All commits, PRs, issues, and substantive comments must use the repository's mandatory labels: [AARON], [ORIN], and [JOHNNY FIVE]/[J5]. Each handoff must state exactly who performed the work, what changed, what was tested, what was deployed, and what remains outstanding. Unknown authorship must be marked unattributed rather than guessed.
