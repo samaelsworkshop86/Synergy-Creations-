@@ -122,6 +122,22 @@ const organization = {
   url: SITE + '/',
   description: 'An independent creative technology studio exploring visual craft, interactive engineering, spatial design, and imaginative digital systems.',
   logo: LOGO,
+  founder: {
+    '@type': 'Person',
+    '@id': SITE + '/#aaron-lemay',
+    name: 'Aaron Lemay',
+    jobTitle: 'Founder and Creative Director',
+    sameAs: [
+    'https://github.com/samaelsworkshop86',
+    'https://www.shutterstock.com/g/Aaron%2BLemay?rid=217954879',
+    'https://stock.adobe.com/contributor/208389053/Aaron',
+    ],
+  },
+  sameAs: [
+    'https://github.com/samaelsworkshop86',
+    'https://www.shutterstock.com/g/Aaron%2BLemay?rid=217954879',
+    'https://stock.adobe.com/contributor/208389053/Aaron',
+  ],
   knowsAbout: [
     'Website design and development',
     'Browser games',

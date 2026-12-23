@@ -382,7 +382,7 @@ export function HomePage({
               Where ideas become <em className="italic text-[#C5AE89] font-normal">creations.</em>
             </h2>
             <p className="text-sm text-[#91A9C5] mt-3 leading-relaxed max-w-2xl">
-              Led by founder and creative director Aaron, Synergy Creations pairs human authorship
+              Led by founder and creative director Aaron Lemay, Synergy Creations pairs human authorship
               and final creative authority with specialized AI collaborators for architecture,
               research, and front-end craft.
             </p>

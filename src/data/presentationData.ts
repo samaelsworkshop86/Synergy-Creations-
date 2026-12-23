@@ -475,7 +475,7 @@ export const ABOUT_SECTIONS = [
 
 export const COLLABORATION_ROSTER = [
   {
-    name: 'AARON',
+    name: 'AARON LEMAY',
     role: 'Owner · Creative Director · Decision-Maker · Final Approval Authority',
     badge: 'Human Founder & Sole Owner',
     description:
