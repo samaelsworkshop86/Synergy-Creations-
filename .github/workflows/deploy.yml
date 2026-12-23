@@ -24,6 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: TypeScript validation
+        run: npm run lint
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
