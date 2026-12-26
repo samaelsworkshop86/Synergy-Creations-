@@ -31,6 +31,7 @@ export const BRAND_ASSETS = {
   everAfterClassic: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/07-draped-ivory-blush-cake.jpg',
   everAfterRustic: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/03-rustic-sunflower-naked-cake.jpg',
   everAfterCastle: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/15-fairytale-castle-cake-night.jpg',
+  emberOakDining: `${import.meta.env.BASE_URL}assets/aistudio/ember-oak-dining-room.jpg`,
   steelVendettaPoster: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-poster.jpg`,
   ironTidePoster: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-poster.jpg`,
   evercrestStonePath: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/stone-path-luxury-home_514c7aaf.jpg',
@@ -326,6 +327,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
   },
   {
+    id: 'ember-and-oak',
+    title: 'Ember & Oak',
+    category: 'Websites',
+    status: 'Concept',
+    isPlaceholder: false,
+    summary:
+      'Ember & Oak is a fictional premium restaurant demo — Kitchen | Bar | Social — with a ten-category menu, story, gallery, private dining, and demonstration reservation and contact forms. Details are placeholders and no real bookings are taken.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.emberOakDining,
+    imageFit: 'contain',
+    metaDetail: 'Premium Restaurant Demo · Menu, Gallery & Private Dining',
+    liveUrl: 'https://samaelsworkshop86.github.io/Ember-and-Oak/',
+    disciplineNote:
+      'Explore Home, Menu, Our Story, Gallery, Private Dining, Reservations, and Contact, plus Privacy and Terms. Reservation, private dining, and contact forms are demonstrations with placeholder details, so no real table or event is booked.',
+    deliverables: ['Seven Main Pages plus Privacy and Terms', 'Ten-Category Menu and Gallery', 'Private Dining Packages', 'Demonstration Reservation and Contact Forms'],
+    gallery: [
+      { src: BRAND_ASSETS.emberOakDining, caption: 'Ember & Oak Dining Room', fit: 'contain' },
+    ],
+  },
+  {
     id: 'badger-construction',
     title: 'Badger Construction',
     category: 'Websites',
@@ -380,10 +401,28 @@ export interface JournalArticle {
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
+    id: 'ember-and-oak-build',
+    title: 'Ember & Oak: A Premium Restaurant for Kitchen, Bar, and Social Evenings',
+    category: 'Websites',
+    isFeatured: true,
+    isPlaceholder: false,
+    date: 'December 2026',
+    readTime: '4 min read',
+    deck: 'Ember & Oak is a fictional premium restaurant — Kitchen | Bar | Social — with a ten-category menu, gallery, private dining, and demonstration reservations in warm, fire-lit dining rooms.',
+    relatedProjectTitle: 'Ember & Oak',
+    imageSrc: BRAND_ASSETS.emberOakDining,
+    imageFit: 'contain',
+    liveUrl: 'https://samaelsworkshop86.github.io/Ember-and-Oak/',
+    visualVariant: 'photo',
+    excerptParagraphs: [
+      'Ember & Oak brings the kitchen, bar, and social room together in one premium restaurant experience. Home sets the mood, the Menu spans ten categories, Our Story introduces the house, and the Gallery shows dining rooms made for long evenings around the table.',
+      'Private Dining presents sample packages for gatherings, while Reservations and Contact are demonstration forms with placeholder details. Ember & Oak is fictional, so no real table, event, or booking is taken.',
+    ],
+  },
+  {
     id: 'ever-after-cake-atelier-build',
     title: 'Ever After Cake Atelier: Luxury Wedding Cakes, Designed Your Way',
     category: 'Websites',
-    isFeatured: true,
     isPlaceholder: false,
     date: 'December 2026',
     readTime: '4 min read',
