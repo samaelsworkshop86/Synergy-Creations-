@@ -33,6 +33,9 @@ export const BRAND_ASSETS = {
   everAfterCastle: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/15-fairytale-castle-cake-night.jpg',
   emberOakDining: `${import.meta.env.BASE_URL}assets/aistudio/ember-oak-dining-room.jpg`,
   steelVendettaPoster: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-poster.jpg`,
+    steelVendettaAction1: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-action-1.png`,
+    steelVendettaAction2: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-action-2.png`,
+    steelVendettaAction3: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-action-3.png`,
   ironTidePoster: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-poster.jpg`,
   evercrestStonePath: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/stone-path-luxury-home_514c7aaf.jpg',
 } as const;
@@ -235,11 +238,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     visualKind: 'game-image',
     imageSrc: BRAND_ASSETS.steelVendettaPoster,
     imageFit: 'contain',
-    metaDetail: '3D Vehicular Combat · Coming Soon',
+    metaDetail: '3D Vehicular Combat · Playable in Browser',
     disciplineNote:
       'Two combat vehicles are signed off so far — a desert pickup and a red muscle car — each with machine guns, missiles, and a napalm launcher that arcs, splashes, and leaves burning ground. More vehicles and zones are on the way.',
     deliverables: ['Two Signed-Off Combat Vehicles', 'Machine Guns, Missiles & Napalm', 'Mobile-First Browser Play'],
     gallery: [
+      { src: BRAND_ASSETS.steelVendettaAction1, caption: 'Arena 1 — Close Combat' },
+      { src: BRAND_ASSETS.steelVendettaAction2, caption: 'Desert Pickup — Tracer Fire' },
+      { src: BRAND_ASSETS.steelVendettaAction3, caption: 'Arena 1 — The Pursuit' },
       { src: BRAND_ASSETS.steelVendettaPoster, caption: 'Steel Vendetta — Coming Soon' },
     ],
   },
@@ -400,6 +406,26 @@ export interface JournalArticle {
 }
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
+  {
+        id: 'steel-vendetta-arena-battles-live',
+        title: 'Steel Vendetta: Arena Battles Are Live',
+        category: 'Games',
+        isFeatured: false,
+        isPlaceholder: false,
+        date: 'December 2026',
+        readTime: '3 min read',
+        deck: 'The Desert Pickup and the Muscle Car are battling it out in Arena 1 — ramps, an overpass, container alleys, pickup weapons and health orbs — live and playable free in your browser.',
+        relatedProjectTitle: 'Steel Vendetta',
+        imageSrc: BRAND_ASSETS.steelVendettaAction1,
+        imageFit: 'contain',
+        liveUrl: 'https://samaelsworkshop86.github.io/steel-vendetta/game/',
+        visualVariant: 'photo',
+        excerptParagraphs: [
+                'Steel Vendetta is an original vehicular combat game that runs right in your browser. Two armored machines — a weathered desert pickup with a roof gun and a supercharged muscle car — trade machine-gun fire across Arena 1, an industrial yard of shipping containers, launch ramps and a drive-over overpass.',
+                'Battles run as AI-versus-AI demo fights, and one tap on TAKE OVER puts you in the driver seat of the followed car. Pickup orbs scattered around the arena hand out missiles and napalm, health orbs keep you in the fight, and the last vehicle standing takes the round. Play it free — more vehicles, weapons and arenas are on the way.',
+              ],
+  },
+    
   {
     id: 'ember-and-oak-build',
     title: 'Ember & Oak: A Premium Restaurant for Kitchen, Bar, and Social Evenings',
