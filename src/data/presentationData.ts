@@ -384,9 +384,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
 ];
 
-export type JournalCategory = 'All' | 'Websites';
+export type JournalCategory = 'All' | 'Websites' | 'Games';
 
-export const JOURNAL_CATEGORIES: JournalCategory[] = ['All', 'Websites'];
+export const JOURNAL_CATEGORIES: JournalCategory[] = ['All', 'Websites', 'Games'];
 
 export interface JournalArticle {
   id: string;
