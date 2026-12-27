@@ -416,7 +416,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         readTime: '3 min read',
         deck: 'The Desert Pickup and the Muscle Car are battling it out in Arena 1 — ramps, an overpass, container alleys, pickup weapons and health orbs. In active development.',
         relatedProjectTitle: 'Steel Vendetta',
-        imageSrc: BRAND_ASSETS.steelVendettaAction1,
+        imageSrc: BRAND_ASSETS.steelVendettaAction1,    imageFit: 'contain',
         visualVariant: 'photo',
         excerptParagraphs: [
                 'Steel Vendetta is an original vehicular combat game that runs right in your browser. Two armored machines — a weathered desert pickup with a roof gun and a supercharged muscle car — trade machine-gun fire across Arena 1, an industrial yard of shipping containers, launch ramps and a drive-over overpass.',
