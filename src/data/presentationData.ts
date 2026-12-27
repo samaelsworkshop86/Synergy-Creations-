@@ -238,7 +238,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     visualKind: 'game-image',
     imageSrc: BRAND_ASSETS.steelVendettaPoster,
     imageFit: 'contain',
-    metaDetail: '3D Vehicular Combat · Playable in Browser',
+    metaDetail: '3D Vehicular Combat · In Development',
     disciplineNote:
       'Two combat vehicles are signed off so far — a desert pickup and a red muscle car — each with machine guns, missiles, and a napalm launcher that arcs, splashes, and leaves burning ground. More vehicles and zones are on the way.',
     deliverables: ['Two Signed-Off Combat Vehicles', 'Machine Guns, Missiles & Napalm', 'Mobile-First Browser Play'],
@@ -414,15 +414,13 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         isPlaceholder: false,
         date: 'December 2026',
         readTime: '3 min read',
-        deck: 'The Desert Pickup and the Muscle Car are battling it out in Arena 1 — ramps, an overpass, container alleys, pickup weapons and health orbs — live and playable free in your browser.',
+        deck: 'The Desert Pickup and the Muscle Car are battling it out in Arena 1 — ramps, an overpass, container alleys, pickup weapons and health orbs. In active development.',
         relatedProjectTitle: 'Steel Vendetta',
         imageSrc: BRAND_ASSETS.steelVendettaAction1,
-        imageFit: 'contain',
-        liveUrl: 'https://samaelsworkshop86.github.io/steel-vendetta/game/',
         visualVariant: 'photo',
         excerptParagraphs: [
                 'Steel Vendetta is an original vehicular combat game that runs right in your browser. Two armored machines — a weathered desert pickup with a roof gun and a supercharged muscle car — trade machine-gun fire across Arena 1, an industrial yard of shipping containers, launch ramps and a drive-over overpass.',
-                'Battles run as AI-versus-AI demo fights, and one tap on TAKE OVER puts you in the driver seat of the followed car. Pickup orbs scattered around the arena hand out missiles and napalm, health orbs keep you in the fight, and the last vehicle standing takes the round. Play it free — more vehicles, weapons and arenas are on the way.',
+                'Battles run as AI-versus-AI demo fights, and one tap on TAKE OVER puts you in the driver seat of the followed car. Pickup orbs scattered around the arena hand out missiles and napalm, health orbs keep you in the fight, and the last vehicle standing takes the round. More vehicles, weapons and arenas are on the way.',
               ],
   },
     
