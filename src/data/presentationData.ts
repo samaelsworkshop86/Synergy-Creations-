@@ -250,6 +250,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { src: BRAND_ASSETS.ironTideRocketGuard, caption: 'Rocket Guard' },
       { src: BRAND_ASSETS.ironTideFactory, caption: 'Vehicle Factory' },
     ],
+  },
   {
     id: 'mining-vehicles-viewer',
     title: 'Mining Vehicles 3D Viewer',
