@@ -320,7 +320,10 @@ try {
 
 // Generate the sitemap from the exact same route registry used for prerendering.
 // Do not fabricate lastmod values or add unsupported priority/changefreq hints.
-const sitemapUrls = [SITE + '/', ...routes.map((route) => SITE + '/' + route.path)];
+// Trailing slashes: GitHub Pages serves each prerendered route as a directory
+// (route/index.html) and 301-redirects the slash-less URL to the slashed one,
+// so the sitemap lists the final slashed URLs Google actually crawls.
+const sitemapUrls = [SITE + '/', ...routes.map((route) => SITE + '/' + route.path + '/')];
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
