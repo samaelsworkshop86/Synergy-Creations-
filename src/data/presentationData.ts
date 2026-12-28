@@ -177,6 +177,30 @@ export interface PortfolioProject {
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
+    
+    id: 'steel-vendetta',    title: 'Steel Vendetta',
+    
+    category: 'Games',
+    status: 'In Development',
+    isPlaceholder: false,
+    featuredOnHome: true,
+    summary:
+    'Steel Vendetta is a vehicular combat game — armored cars in destructive, last-vehicle-standing arena battles. Drive. Fight. Destroy.',
+    visualKind: 'game-image',
+    imageSrc: BRAND_ASSETS.steelVendettaPoster,
+    imageFit: 'contain',
+    metaDetail: '3D Vehicular Combat · In Development',
+    disciplineNote:
+    'Currently in development, with up to 10 different vehicles and four battlegrounds planned.',
+    deliverables: ['Two Signed-Off Combat Vehicles', 'Machine Guns, Missiles & Napalm', 'Mobile-First Browser Play'],
+    gallery: [
+      { src: BRAND_ASSETS.steelVendettaAction1, caption: 'Arena 1 — Close Combat' },
+      { src: BRAND_ASSETS.steelVendettaAction2, caption: 'Desert Pickup — Tracer Fire' },
+      { src: BRAND_ASSETS.steelVendettaAction3, caption: 'Arena 1 — The Pursuit' },
+      { src: BRAND_ASSETS.steelVendettaPoster, caption: 'Steel Vendetta — Coming Soon' },
+      ],
+  },
+  {
     id: 'patient-zero-biohazard',
     title: 'Patient Zero: Biohazard',
     category: 'Games',
@@ -226,29 +250,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { src: BRAND_ASSETS.ironTideRocketGuard, caption: 'Rocket Guard' },
       { src: BRAND_ASSETS.ironTideFactory, caption: 'Vehicle Factory' },
     ],
-  },
-  {
-    id: 'steel-vendetta',
-    title: 'Steel Vendetta',
-    category: 'Games',
-    status: 'In Development',
-    isPlaceholder: false,
-    summary:
-      'A vehicular brawl in the browser — armored machines trading machine-gun fire, homing missiles, and napalm across city, residential, industrial, and airport arenas. Drive. Fight. Destroy.',
-    visualKind: 'game-image',
-    imageSrc: BRAND_ASSETS.steelVendettaPoster,
-    imageFit: 'contain',
-    metaDetail: '3D Vehicular Combat · In Development',
-    disciplineNote:
-      'Two combat vehicles are signed off so far — a desert pickup and a red muscle car — each with machine guns, missiles, and a napalm launcher that arcs, splashes, and leaves burning ground. More vehicles and zones are on the way.',
-    deliverables: ['Two Signed-Off Combat Vehicles', 'Machine Guns, Missiles & Napalm', 'Mobile-First Browser Play'],
-    gallery: [
-      { src: BRAND_ASSETS.steelVendettaAction1, caption: 'Arena 1 — Close Combat' },
-      { src: BRAND_ASSETS.steelVendettaAction2, caption: 'Desert Pickup — Tracer Fire' },
-      { src: BRAND_ASSETS.steelVendettaAction3, caption: 'Arena 1 — The Pursuit' },
-      { src: BRAND_ASSETS.steelVendettaPoster, caption: 'Steel Vendetta — Coming Soon' },
-    ],
-  },
   {
     id: 'mining-vehicles-viewer',
     title: 'Mining Vehicles 3D Viewer',
