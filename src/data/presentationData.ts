@@ -212,6 +212,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Open-world zombie infection game. You are the infector — spread the virus through a living city of 150 people, build your horde, and mutate standard zombies into Infectors, Runners, Mutators, and Brutes as the threat escalates from police to SWAT to military.',
     visualKind: 'game-image',
     imageSrc: BRAND_ASSETS.patientZeroBanner,
+    imageFit: 'contain',
     metaDetail: 'Browser Game · Campaign v2.1 — Zones 1–3',
     liveUrl: 'https://samaelsworkshop86.github.io/patient-zero-biohazard-game/?v=20261226v21',
     disciplineNote:
