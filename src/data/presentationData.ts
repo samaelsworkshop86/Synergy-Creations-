@@ -32,6 +32,7 @@ export const BRAND_ASSETS = {
   everAfterRustic: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/03-rustic-sunflower-naked-cake.jpg',
   everAfterCastle: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/15-fairytale-castle-cake-night.jpg',
   emberOakDining: `${import.meta.env.BASE_URL}assets/aistudio/ember-oak-dining-room.jpg`,
+  patientZeroBanner: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-banner.jpg`,
   steelVendettaPoster: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-poster.jpg`,
     steelVendettaAction1: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-action-1.png`,
     steelVendettaAction2: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-action-2.png`,
@@ -210,13 +211,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Open-world zombie infection game. You are the infector — spread the virus through a living city of 150 people, build your horde, and mutate standard zombies into Infectors, Runners, Mutators, and Brutes as the threat escalates from police to SWAT to military.',
     visualKind: 'game-image',
-    imageSrc: BRAND_ASSETS.patientZeroZone1,
-    metaDetail: 'Browser Game · Zone 1 Live, Zone 2 In Development',
-    liveUrl: 'https://patient-zero-biohazard.ai.studio/',
+    imageSrc: BRAND_ASSETS.patientZeroBanner,
+    metaDetail: 'Browser Game · Campaign v2.1 — Zones 1–3',
+    liveUrl: 'https://samaelsworkshop86.github.io/patient-zero-biohazard-game/?v=20261226v21',
     disciplineNote:
-      'Two playable zones — the City and the Residential district — with a living population of 150, biomass to spend on mutations, and a threat ladder that answers your horde with police, SWAT, and military. Playable in the browser, phone-first.',
-    deliverables: ['Zone 1: City (v1.0 Live)', 'Zone 2: Residential (In Progress)', 'Modular Engine Rebuild'],
+      'Three playable zones — the City, the Residential district, and the Military Base — with a living population of 150, biomass to spend on mutations, and a threat ladder that answers your horde with police, SWAT, and military. Playable in the browser, phone-first.',
+    deliverables: ['Zone 1: City', 'Zone 2: Residential', 'Zone 3: Military Base', 'One Central Engine — Zones 1–4'],
     gallery: [
+      { src: BRAND_ASSETS.patientZeroBanner, caption: 'Patient Zero: Biohazard — Game Banner' },
       { src: BRAND_ASSETS.patientZeroZone1, caption: 'Zone 1 — The City' },
       { src: BRAND_ASSETS.patientZeroZone2, caption: 'Zone 2 — Residential' },
       { src: BRAND_ASSETS.patientZeroBack, caption: 'The Infector — Back' },
