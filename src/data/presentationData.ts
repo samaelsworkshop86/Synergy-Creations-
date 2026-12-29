@@ -32,6 +32,11 @@ export const BRAND_ASSETS = {
   everAfterRustic: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/03-rustic-sunflower-naked-cake.jpg',
   everAfterCastle: 'https://samaelsworkshop86.github.io/Ever-After-Cake-Atelier/images/wedding-cakes/15-fairytale-castle-cake-night.jpg',
   emberOakDining: `${import.meta.env.BASE_URL}assets/aistudio/ember-oak-dining-room.jpg`,
+  apexHero: 'https://samaelsworkshop86.github.io/Apex-Express-Wash/assets/aistudio/1798487914807_103_mxa5_5162593d.jpg',
+  apexTunnel: 'https://samaelsworkshop86.github.io/Apex-Express-Wash/assets/aistudio/1798487909760_104_b5wo_7cc4294a.jpg',
+  apexBeforeAfter: 'https://samaelsworkshop86.github.io/Apex-Express-Wash/assets/aistudio/1798487903508_105_udj6_569f0296.jpg',
+  apexCeramic: 'https://samaelsworkshop86.github.io/Apex-Express-Wash/assets/aistudio/1798487896682_106_1bdb_39fc5fa8.jpg',
+  apexVacuums: 'https://samaelsworkshop86.github.io/Apex-Express-Wash/assets/aistudio/1798487789986_109_tg9a_bc1875ea.jpg',
   patientZeroBanner: `${import.meta.env.BASE_URL}assets/aistudio/patient-zero-banner.jpg`,
   steelVendettaPoster: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-poster.jpg`,
     steelVendettaAction1: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-action-1.png`,
@@ -177,6 +182,30 @@ export interface PortfolioProject {
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'apex-express-wash',
+    title: 'Apex Express Wash & Detail',
+    category: 'Websites',
+    status: 'Concept',
+    isPlaceholder: false,
+    featuredOnHome: true,
+    summary:
+      'Apex Express Wash & Detail is a premium express car wash — a spotless shine in under 3 minutes with soft-touch and touchless options, Ceramic Shield protection, an Unlimited Wash Club, and 20 free vacuum stalls with every wash. Business details and prices are demonstration placeholders.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.apexHero,
+    imageFit: 'contain',
+    metaDetail: 'Express Car Wash & Detailing · Unlimited Wash Club',
+    liveUrl: 'https://samaelsworkshop86.github.io/Apex-Express-Wash/',
+    disciplineNote:
+      'Explore the wash plans and single-wash pricing, the before-and-after shine, detailing, reviews, FAQs, and visit details. Phone, address, hours, and prices are demo placeholders, and the booking and voucher forms are demonstrations — no real wash is booked.',
+    deliverables: ['Four Wash Plans with Unlimited Club Pricing', 'Before-and-After Shine Slider', 'Detailing, Reviews & FAQs', 'Visit Details with Hours and Contact'],
+    gallery: [
+      { src: BRAND_ASSETS.apexTunnel, caption: 'Inside the LED Express Tunnel', fit: 'contain' },
+      { src: BRAND_ASSETS.apexBeforeAfter, caption: 'Before and After — BMW X5', fit: 'contain' },
+      { src: BRAND_ASSETS.apexCeramic, caption: 'Ceramic Shield Water Beading', fit: 'contain' },
+      { src: BRAND_ASSETS.apexVacuums, caption: '20 Free Vacuum Stalls', fit: 'contain' },
+    ],
+  },
   {
     
     id: 'steel-vendetta',    title: 'Steel Vendetta',
@@ -411,6 +440,25 @@ export interface JournalArticle {
 }
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
+  {
+    id: 'apex-express-wash-launch',
+    title: 'Apex Express Wash & Detail: A Showroom Shine in Under 3 Minutes',
+    category: 'Websites',
+    isFeatured: true,
+    isPlaceholder: false,
+    date: 'December 2026',
+    readTime: '3 min read',
+    deck: 'A premium express car wash with soft-touch and touchless washes, Ceramic Shield protection, an Unlimited Wash Club, and 20 free vacuum stalls — built around one promise: a spotless shine in under 3 minutes.',
+    relatedProjectTitle: 'Apex Express Wash & Detail',
+    imageSrc: BRAND_ASSETS.apexHero,
+    imageFit: 'contain',
+    liveUrl: 'https://samaelsworkshop86.github.io/Apex-Express-Wash/',
+    visualVariant: 'photo',
+    excerptParagraphs: [
+      'Apex Express Wash & Detail is a premium express car wash and detailing studio. Drivers roll through the illuminated tunnel in under three minutes and choose soft-touch or 100% touchless at the gate, finish with a spot-free rinse, and take their time afterward at 20 shaded vacuum stalls that are free with every wash.',
+      'Four plans run from the everyday Basic Wash to the Ceramic Shield with its hydrophobic water beading, plus full studio detailing — and the Unlimited Wash Club lets members wash daily for one flat monthly price. The phone number, address, hours, and prices on the site are demonstration placeholders, and its booking and voucher forms are demonstrations.',
+    ],
+  },
   {
         id: 'steel-vendetta-arena-battles-live',
         title: 'Steel Vendetta: Arena Battles Are Live',
