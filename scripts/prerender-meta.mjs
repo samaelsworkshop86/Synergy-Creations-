@@ -76,8 +76,8 @@ const escapeXml = (text) =>
 const homeRoute = {
   path: '',
   kind: 'home',
-  title: 'Synergy Creations | Independent Creative Technology Studio',
-  description: 'Explore original websites, browser games, interactive 3D models, AI projects, and digital artwork from Synergy Creations. Ideas have no boundaries.',
+  title: 'Synergy Creations',
+  description: 'Where ideas become creations',
 };
 
 const routes = [
