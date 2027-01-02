@@ -43,6 +43,11 @@ export const BRAND_ASSETS = {
     steelVendettaAction2: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-action-2.png`,
     steelVendettaAction3: `${import.meta.env.BASE_URL}assets/aistudio/steel-vendetta-action-3.png`,
   ironTidePoster: `${import.meta.env.BASE_URL}assets/aistudio/iron-tide-poster.jpg`,
+  beyondHorizonHero: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/src/assets/images/hero_overwater_sunset_1798697306571.jpg',
+  beyondHorizonSantorini: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/src/assets/images/dest_santorini_oia_1798697307209.jpg',
+  beyondHorizonKyoto: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/src/assets/images/dest_kyoto_cherry_1798697307639.jpg',
+  beyondHorizonMaldives: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/src/assets/images/dest_maldives_flat_atoll_1798697308093.jpg',
+  beyondHorizonSuite: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/src/assets/images/exp_luxury_suite_1798697311436.jpg',
   evercrestStonePath: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/stone-path-luxury-home_514c7aaf.jpg',
 } as const;
 
@@ -182,6 +187,30 @@ export interface PortfolioProject {
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'beyond-the-horizon-travel-agency',
+    title: 'Beyond The Horizon Travel Agency',
+    category: 'Websites',
+    status: 'Concept',
+    isPlaceholder: false,
+    featuredOnHome: true,
+    summary:
+      'Beyond The Horizon Travel Agency plans tailor-made journeys around ten curated destinations and eight signature experiences — your journey, your world, your story. Contact details are placeholders and testimonials are labelled SAMPLE.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.beyondHorizonHero,
+    imageFit: 'contain',
+    metaDetail: 'Travel Agency · Curated Destinations & Experiences',
+    liveUrl: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/',
+    disciplineNote:
+      'Explore destination guides from the Maldives and Santorini to Kyoto and the Swiss Alps, browse experiences from luxury escapes to family journeys, and shape a trip step by step. Placeholder contact details stay labelled, and testimonials are SAMPLE.',
+    deliverables: ['Ten Curated Destination Guides', 'Eight Signature Experiences', 'Guided Trip-Planning Journey', 'About & Contact'],
+    gallery: [
+      { src: BRAND_ASSETS.beyondHorizonSantorini, caption: 'Santorini, Greece', fit: 'contain' },
+      { src: BRAND_ASSETS.beyondHorizonKyoto, caption: 'Kyoto, Japan', fit: 'contain' },
+      { src: BRAND_ASSETS.beyondHorizonMaldives, caption: 'Maldives', fit: 'contain' },
+      { src: BRAND_ASSETS.beyondHorizonSuite, caption: 'Luxury Suite Escape', fit: 'contain' },
+    ],
+  },
   {
     id: 'apex-express-wash',
     title: 'Apex Express Wash & Detail',
@@ -440,6 +469,25 @@ export interface JournalArticle {
 }
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
+  {
+    id: 'beyond-the-horizon-travel-agency-launch',
+    title: 'Beyond The Horizon Travel Agency: Your Journey. Your World. Your Story.',
+    category: 'Websites',
+    isFeatured: true,
+    isPlaceholder: false,
+    date: 'January 2027',
+    readTime: '3 min read',
+    deck: 'A travel agency for tailor-made journeys — ten curated destinations, eight signature experiences, and a guided way to plan the trip around you.',
+    relatedProjectTitle: 'Beyond The Horizon Travel Agency',
+    imageSrc: BRAND_ASSETS.beyondHorizonHero,
+    imageFit: 'contain',
+    liveUrl: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/',
+    visualVariant: 'photo',
+    excerptParagraphs: [
+      'Beyond The Horizon Travel Agency is built around one promise: your journey, your world, your story. Ten destination guides run from the flat coral atolls of the Maldives and the caldera villages of Santorini to Kyoto in cherry-blossom season, the Swiss Alps, the Amalfi Coast, Bora Bora, Dubai, Iceland, Paris, and an African safari.',
+      'Eight experiences shape the trip itself — luxury escapes, adventure, romantic getaways and honeymoons, family journeys, cultural discovery, ocean cruises, and wildlife safaris — and Plan Your Trip walks through the choices step by step. Contact details on the site are placeholders and its testimonials are labelled SAMPLE.',
+    ],
+  },
   {
     id: 'apex-express-wash-launch',
     title: 'Apex Express Wash & Detail: A Showroom Shine in Under 3 Minutes',
