@@ -52,6 +52,10 @@ export const BRAND_ASSETS = {
   premiumDetailingInterior: 'https://samaelsworkshop86.github.io/Premium-Auto-Detailing/assets/aistudio/1000003992_24_7fr0_ae054e87.jpg',
   premiumDetailingCeramic: 'https://samaelsworkshop86.github.io/Premium-Auto-Detailing/assets/aistudio/1000003995_27_vcrv_4ae3b19d.jpg',
   premiumDetailingCorrection: 'https://samaelsworkshop86.github.io/Premium-Auto-Detailing/assets/aistudio/1000004003_21_0rcl_7f85fe97.jpg',
+  summitRoofingHero: 'https://samaelsworkshop86.github.io/Summit-Roofing/src/assets/images/hero_dark_shingle_house_1798605286128.jpg',
+  summitRoofingMetal: 'https://samaelsworkshop86.github.io/Summit-Roofing/src/assets/images/metal_roof_standing_seam_1798605287102.jpg',
+  summitRoofingCrew: 'https://samaelsworkshop86.github.io/Summit-Roofing/src/assets/images/roofing_crew_installation_1798605288899.jpg',
+  summitRoofingShingle: 'https://samaelsworkshop86.github.io/Summit-Roofing/src/assets/images/asphalt_shingle_closeup_1798605966727.jpg',
   evercrestStonePath: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/stone-path-luxury-home_514c7aaf.jpg',
 } as const;
 
@@ -191,6 +195,29 @@ export interface PortfolioProject {
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'summit-roofing',
+    title: 'Summit Roofing',
+    category: 'Websites',
+    status: 'Concept',
+    isPlaceholder: true,
+    featuredOnHome: true,
+    summary:
+      'Summit Roofing is a roofing contractor concept covering residential and commercial roofing, replacement, repair, storm and hail damage, inspections, new installation, and metal roofing. The company name, photos, reviews, and contact details are labelled placeholders.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.summitRoofingHero,
+    imageFit: 'contain',
+    metaDetail: 'Roofing Contractor Concept · Placeholder Name & Photos',
+    liveUrl: 'https://samaelsworkshop86.github.io/Summit-Roofing/',
+    disciplineNote:
+      'Browse recent work, explore eight roofing services, and request an estimate. This is a labelled placeholder concept: the business name, project photos, reviews, phone, email, address, and hours are placeholders awaiting real details.',
+    deliverables: ['Eight Roofing Services', 'Recent Work Gallery', 'Testimonials & Contact', 'Request an Estimate'],
+    gallery: [
+      { src: BRAND_ASSETS.summitRoofingMetal, caption: 'Metal Roofing', fit: 'contain' },
+      { src: BRAND_ASSETS.summitRoofingCrew, caption: 'Roof Installation', fit: 'contain' },
+      { src: BRAND_ASSETS.summitRoofingShingle, caption: 'Shingle Detail', fit: 'contain' },
+    ],
+  },
   {
     id: 'premium-auto-detailing',
     title: 'Premium Auto Detailing',
@@ -496,6 +523,25 @@ export interface JournalArticle {
 }
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
+  {
+    id: 'summit-roofing-launch',
+    title: 'Summit Roofing: A Roofing Contractor Concept',
+    category: 'Websites',
+    isFeatured: true,
+    isPlaceholder: true,
+    date: 'January 2027',
+    readTime: '3 min read',
+    deck: 'Residential and commercial roofing, replacement, repair, storm damage, inspections, and metal roofing — eight services in a clearly labelled placeholder concept.',
+    relatedProjectTitle: 'Summit Roofing',
+    imageSrc: BRAND_ASSETS.summitRoofingHero,
+    imageFit: 'contain',
+    liveUrl: 'https://samaelsworkshop86.github.io/Summit-Roofing/',
+    visualVariant: 'photo',
+    excerptParagraphs: [
+      'Summit Roofing presents a full roofing contractor offering: residential and commercial roofing, roof replacement and repair, storm and hail damage work, inspections, new roof installation, and metal roofing — eight services, each with its own detail and estimate request.',
+      'Recent work and testimonials round out the site. The company name, photos, reviews, and contact details are labelled placeholders, ready to be replaced with the real business details.',
+    ],
+  },
   {
     id: 'premium-auto-detailing-launch',
     title: 'Premium Auto Detailing: Drive Clean. Shine Bright.',
