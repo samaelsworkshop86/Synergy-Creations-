@@ -48,6 +48,10 @@ export const BRAND_ASSETS = {
   beyondHorizonKyoto: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/src/assets/images/dest_kyoto_cherry_1798697307639.jpg',
   beyondHorizonMaldives: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/src/assets/images/dest_maldives_flat_atoll_1798697308093.jpg',
   beyondHorizonSuite: 'https://samaelsworkshop86.github.io/Beyond-The-Horizon-Travel-Agency/src/assets/images/exp_luxury_suite_1798697311436.jpg',
+  premiumDetailingHero: 'https://samaelsworkshop86.github.io/Premium-Auto-Detailing/assets/aistudio/1000003993_25_qawb_eab7d64b.jpg',
+  premiumDetailingInterior: 'https://samaelsworkshop86.github.io/Premium-Auto-Detailing/assets/aistudio/1000003992_24_7fr0_ae054e87.jpg',
+  premiumDetailingCeramic: 'https://samaelsworkshop86.github.io/Premium-Auto-Detailing/assets/aistudio/1000003995_27_vcrv_4ae3b19d.jpg',
+  premiumDetailingCorrection: 'https://samaelsworkshop86.github.io/Premium-Auto-Detailing/assets/aistudio/1000004003_21_0rcl_7f85fe97.jpg',
   evercrestStonePath: 'https://samaelsworkshop86.github.io/Evercrest-Outdoor-Living/assets/aistudio/stone-path-luxury-home_514c7aaf.jpg',
 } as const;
 
@@ -187,6 +191,29 @@ export interface PortfolioProject {
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'premium-auto-detailing',
+    title: 'Premium Auto Detailing',
+    category: 'Websites',
+    status: 'Concept',
+    isPlaceholder: false,
+    featuredOnHome: true,
+    summary:
+      'Premium Auto Detailing restores, protects, and elevates your vehicle — Drive Clean. Shine Bright. Eight services from interior detailing to ceramic coating, with before-and-after results. Prices and contact details are labelled placeholders.',
+    visualKind: 'website-ui',
+    imageSrc: BRAND_ASSETS.premiumDetailingHero,
+    imageFit: 'contain',
+    metaDetail: 'Auto Detailing · Ceramic Coating & Paint Correction',
+    liveUrl: 'https://samaelsworkshop86.github.io/Premium-Auto-Detailing/',
+    disciplineNote:
+      'Browse eight services, compare Essential, Premium, and Ultimate packages, slide through before-and-after results, and book a detail. Package prices, phone, email, location, and hours stay labelled placeholders.',
+    deliverables: ['Eight Detailing Services', 'Before-and-After Gallery & Slider', 'Three Detailing Packages', 'Book Your Detail'],
+    gallery: [
+      { src: BRAND_ASSETS.premiumDetailingInterior, caption: 'Interior Detailing', fit: 'contain' },
+      { src: BRAND_ASSETS.premiumDetailingCeramic, caption: 'Ceramic Coating', fit: 'contain' },
+      { src: BRAND_ASSETS.premiumDetailingCorrection, caption: 'Paint Correction', fit: 'contain' },
+    ],
+  },
   {
     id: 'beyond-the-horizon-travel-agency',
     title: 'Beyond The Horizon Travel Agency',
@@ -469,6 +496,25 @@ export interface JournalArticle {
 }
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
+  {
+    id: 'premium-auto-detailing-launch',
+    title: 'Premium Auto Detailing: Drive Clean. Shine Bright.',
+    category: 'Websites',
+    isFeatured: true,
+    isPlaceholder: false,
+    date: 'January 2027',
+    readTime: '3 min read',
+    deck: 'Professional detailing to restore, protect, and elevate your vehicle — eight services, before-and-after proof, and three packages to choose from.',
+    relatedProjectTitle: 'Premium Auto Detailing',
+    imageSrc: BRAND_ASSETS.premiumDetailingHero,
+    imageFit: 'contain',
+    liveUrl: 'https://samaelsworkshop86.github.io/Premium-Auto-Detailing/',
+    visualVariant: 'photo',
+    excerptParagraphs: [
+      'Premium Auto Detailing is built on a simple promise: drive clean, shine bright. Interior and exterior detailing, ceramic coating, and paint correction lead the menu, joined by full detailing, engine bay detailing, headlight restoration, and wash & wax — eight services in all.',
+      'The before-and-after gallery shows the transformation up close, slider included, and three packages — Essential, Premium, and Ultimate — make choosing easy. Prices, phone, email, location, and hours on the site are labelled placeholders.',
+    ],
+  },
   {
     id: 'beyond-the-horizon-travel-agency-launch',
     title: 'Beyond The Horizon Travel Agency: Your Journey. Your World. Your Story.',
